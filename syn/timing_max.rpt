@@ -1,0 +1,1078 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : balance_cntrl
+Version: Y-2026.03
+Date   : Wed Oct 28 10:25:33 2026
+****************************************
+
+Operating Conditions: tt0p85v25c   Library: saed32rvt_tt0p85v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: too_fast (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U965/Y (OR4X1_RVT)                                      0.12       2.55 f
+  U561/Y (NAND2X0_RVT)                                    0.05       2.60 r
+  U699/Y (AND2X2_RVT)                                     0.09       2.69 r
+  U531/Y (AO21X1_RVT)                                     0.11       2.80 r
+  U524/Y (AND2X1_RVT)                                     0.07       2.87 r
+  U960/Y (NAND3X0_RVT)                                    0.07       2.95 f
+  U62/Y (XNOR3X2_RVT)                                     0.21       3.16 f
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.19       3.35 r
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.16       3.51 f
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.17       3.69 r
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.85 f
+  U60/Y (XOR3X2_RVT)                                      0.17       4.02 r
+  U59/Y (XOR2X2_RVT)                                      0.14       4.16 f
+  U842/Y (XOR2X2_RVT)                                     0.12       4.28 r
+  U426/Y (NAND3X0_RVT)                                    0.09       4.37 f
+  U425/Y (AND2X1_RVT)                                     0.11       4.48 f
+  iSegwayMath_add_34_U1_2/CO (FADDX1_RVT)                 0.14       4.62 f
+  iSegwayMath_add_34_U1_3/CO (FADDX1_RVT)                 0.11       4.73 f
+  iSegwayMath_add_34_U1_4/CO (FADDX1_RVT)                 0.11       4.84 f
+  iSegwayMath_add_34_U1_5/CO (FADDX1_RVT)                 0.11       4.95 f
+  iSegwayMath_add_34_U1_6/CO (FADDX1_RVT)                 0.11       5.06 f
+  iSegwayMath_add_34_U1_7/CO (FADDX1_RVT)                 0.11       5.17 f
+  iSegwayMath_add_34_U1_8/CO (FADDX1_RVT)                 0.11       5.28 f
+  iSegwayMath_add_34_U1_9/CO (FADDX1_RVT)                 0.11       5.39 f
+  U795/Y (NAND2X0_RVT)                                    0.06       5.45 r
+  U796/Y (NAND3X0_RVT)                                    0.07       5.52 f
+  iSegwayMath_add_34_U1_11/CO (FADDX1_RVT)                0.12       5.64 f
+  U745/Y (XOR3X2_RVT)                                     0.12       5.77 r
+  U969/Y (XOR2X1_RVT)                                     0.16       5.93 f
+  U356/Y (AO21X1_RVT)                                     0.08       6.01 f
+  U786/Y (AO221X1_RVT)                                    0.10       6.12 f
+  U785/Y (OR2X1_RVT)                                      0.06       6.18 f
+  U738/Y (AND2X1_RVT)                                     0.06       6.24 f
+  U787/Y (AND3X1_RVT)                                     0.08       6.33 f
+  U334/Y (AO22X1_RVT)                                     0.07       6.40 f
+  U331/Y (AO21X1_RVT)                                     0.06       6.46 f
+  U329/Y (AO222X1_RVT)                                    0.11       6.56 f
+  U779/Y (NAND2X0_RVT)                                    0.05       6.62 r
+  U976/Y (NAND2X4_RVT)                                    0.09       6.71 f
+  U301/Y (OA22X1_RVT)                                     0.09       6.81 f
+  U973/Y (OAI221X1_RVT)                                   0.11       6.91 r
+  U300/Y (AO221X1_RVT)                                    0.07       6.99 r
+  U212/Y (NOR3X0_RVT)                                     0.10       7.08 f
+  U211/Y (NAND4X0_RVT)                                    0.05       7.13 r
+  U210/Y (NAND4X0_RVT)                                    0.06       7.19 f
+  U206/Y (NAND2X0_RVT)                                    0.05       7.24 r
+  too_fast (out)                                          0.00       7.24 r
+  data arrival time                                                  7.24
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -7.24
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: lft_spd[5] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U965/Y (OR4X1_RVT)                                      0.12       2.55 f
+  U561/Y (NAND2X0_RVT)                                    0.05       2.60 r
+  U699/Y (AND2X2_RVT)                                     0.09       2.69 r
+  U531/Y (AO21X1_RVT)                                     0.11       2.80 r
+  U524/Y (AND2X1_RVT)                                     0.07       2.87 r
+  U960/Y (NAND3X0_RVT)                                    0.07       2.95 f
+  U62/Y (XNOR3X2_RVT)                                     0.21       3.16 f
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.19       3.35 r
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.16       3.51 f
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.17       3.69 r
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.85 f
+  U60/Y (XOR3X2_RVT)                                      0.17       4.02 r
+  U59/Y (XOR2X2_RVT)                                      0.14       4.16 f
+  U842/Y (XOR2X2_RVT)                                     0.12       4.28 r
+  U426/Y (NAND3X0_RVT)                                    0.09       4.37 f
+  U425/Y (AND2X1_RVT)                                     0.11       4.48 f
+  iSegwayMath_add_34_U1_2/CO (FADDX1_RVT)                 0.14       4.62 f
+  iSegwayMath_add_34_U1_3/CO (FADDX1_RVT)                 0.11       4.73 f
+  iSegwayMath_add_34_U1_4/CO (FADDX1_RVT)                 0.11       4.84 f
+  iSegwayMath_add_34_U1_5/CO (FADDX1_RVT)                 0.11       4.95 f
+  iSegwayMath_add_34_U1_6/CO (FADDX1_RVT)                 0.11       5.06 f
+  iSegwayMath_add_34_U1_7/CO (FADDX1_RVT)                 0.11       5.17 f
+  iSegwayMath_add_34_U1_8/CO (FADDX1_RVT)                 0.11       5.28 f
+  iSegwayMath_add_34_U1_9/CO (FADDX1_RVT)                 0.11       5.39 f
+  U795/Y (NAND2X0_RVT)                                    0.06       5.45 r
+  U796/Y (NAND3X0_RVT)                                    0.07       5.52 f
+  iSegwayMath_add_34_U1_11/CO (FADDX1_RVT)                0.12       5.64 f
+  U745/Y (XOR3X2_RVT)                                     0.12       5.77 r
+  U969/Y (XOR2X1_RVT)                                     0.16       5.93 f
+  U356/Y (AO21X1_RVT)                                     0.08       6.01 f
+  U786/Y (AO221X1_RVT)                                    0.10       6.12 f
+  U785/Y (OR2X1_RVT)                                      0.06       6.18 f
+  U738/Y (AND2X1_RVT)                                     0.06       6.24 f
+  U787/Y (AND3X1_RVT)                                     0.08       6.33 f
+  U334/Y (AO22X1_RVT)                                     0.07       6.40 f
+  U331/Y (AO21X1_RVT)                                     0.06       6.46 f
+  U329/Y (AO222X1_RVT)                                    0.11       6.56 f
+  U781/Y (NAND2X0_RVT)                                    0.05       6.62 r
+  U729/Y (NAND2X0_RVT)                                    0.05       6.67 f
+  U700/Y (NBUFFX2_RVT)                                    0.07       6.74 f
+  U311/Y (OA22X1_RVT)                                     0.10       6.83 f
+  U310/Y (OA221X1_RVT)                                    0.10       6.93 f
+  U309/Y (OA221X1_RVT)                                    0.08       7.02 f
+  U859/Y (INVX0_RVT)                                      0.04       7.05 r
+  lft_spd[5] (out)                                        0.00       7.05 r
+  data arrival time                                                  7.05
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -7.05
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.20
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: lft_spd[9] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U965/Y (OR4X1_RVT)                                      0.12       2.55 f
+  U561/Y (NAND2X0_RVT)                                    0.05       2.60 r
+  U699/Y (AND2X2_RVT)                                     0.09       2.69 r
+  U531/Y (AO21X1_RVT)                                     0.11       2.80 r
+  U524/Y (AND2X1_RVT)                                     0.07       2.87 r
+  U960/Y (NAND3X0_RVT)                                    0.07       2.95 f
+  U62/Y (XNOR3X2_RVT)                                     0.21       3.16 f
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.19       3.35 r
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.16       3.51 f
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.17       3.69 r
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.85 f
+  U60/Y (XOR3X2_RVT)                                      0.17       4.02 r
+  U59/Y (XOR2X2_RVT)                                      0.14       4.16 f
+  U842/Y (XOR2X2_RVT)                                     0.12       4.28 r
+  U426/Y (NAND3X0_RVT)                                    0.09       4.37 f
+  U425/Y (AND2X1_RVT)                                     0.11       4.48 f
+  iSegwayMath_add_34_U1_2/CO (FADDX1_RVT)                 0.14       4.62 f
+  iSegwayMath_add_34_U1_3/CO (FADDX1_RVT)                 0.11       4.73 f
+  iSegwayMath_add_34_U1_4/CO (FADDX1_RVT)                 0.11       4.84 f
+  iSegwayMath_add_34_U1_5/CO (FADDX1_RVT)                 0.11       4.95 f
+  iSegwayMath_add_34_U1_6/CO (FADDX1_RVT)                 0.11       5.06 f
+  iSegwayMath_add_34_U1_7/CO (FADDX1_RVT)                 0.11       5.17 f
+  iSegwayMath_add_34_U1_8/CO (FADDX1_RVT)                 0.11       5.28 f
+  iSegwayMath_add_34_U1_9/CO (FADDX1_RVT)                 0.11       5.39 f
+  U795/Y (NAND2X0_RVT)                                    0.06       5.45 r
+  U796/Y (NAND3X0_RVT)                                    0.07       5.52 f
+  iSegwayMath_add_34_U1_11/CO (FADDX1_RVT)                0.12       5.64 f
+  iSegwayMath_add_34_U1_12/Y (XOR3X2_RVT)                 0.10       5.74 r
+  U359/Y (NAND2X0_RVT)                                    0.05       5.79 f
+  U972/Y (INVX0_RVT)                                      0.04       5.84 r
+  U358/Y (AO222X1_RVT)                                    0.10       5.94 r
+  U356/Y (AO21X1_RVT)                                     0.08       6.01 r
+  U786/Y (AO221X1_RVT)                                    0.09       6.11 r
+  U785/Y (OR2X1_RVT)                                      0.06       6.17 r
+  U738/Y (AND2X1_RVT)                                     0.06       6.24 r
+  U787/Y (AND3X1_RVT)                                     0.08       6.32 r
+  U334/Y (AO22X1_RVT)                                     0.08       6.39 r
+  U331/Y (AO21X1_RVT)                                     0.06       6.45 r
+  U329/Y (AO222X1_RVT)                                    0.12       6.57 r
+  U781/Y (NAND2X0_RVT)                                    0.05       6.62 f
+  U729/Y (NAND2X0_RVT)                                    0.06       6.68 r
+  U700/Y (NBUFFX2_RVT)                                    0.07       6.75 r
+  U845/Y (INVX0_RVT)                                      0.06       6.81 f
+  U293/Y (AO22X1_RVT)                                     0.07       6.88 f
+  U292/Y (NAND2X0_RVT)                                    0.05       6.93 r
+  U290/Y (NAND4X0_RVT)                                    0.07       7.00 f
+  lft_spd[9] (out)                                        0.00       7.00 f
+  data arrival time                                                  7.00
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -7.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.25
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: rght_spd[5]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U894/Y (AND4X1_RVT)                                     0.10       2.53 f
+  U693/Y (OR2X2_RVT)                                      0.07       2.60 f
+  U699/Y (AND2X2_RVT)                                     0.09       2.70 f
+  U528/Y (AO21X1_RVT)                                     0.13       2.83 f
+  U525/Y (NAND2X0_RVT)                                    0.08       2.91 r
+  U920/Y (XOR2X1_RVT)                                     0.13       3.04 f
+  U971/Y (INVX1_RVT)                                      0.05       3.10 r
+  U521/Y (AO22X1_RVT)                                     0.09       3.19 r
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.16       3.35 f
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.17       3.52 r
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.16       3.68 f
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.86 r
+  U60/Y (XOR3X2_RVT)                                      0.17       4.03 f
+  U59/Y (XOR2X2_RVT)                                      0.13       4.17 r
+  U842/Y (XOR2X2_RVT)                                     0.12       4.29 f
+  U426/Y (NAND3X0_RVT)                                    0.07       4.36 r
+  U425/Y (AND2X1_RVT)                                     0.09       4.45 r
+  iSegwayMath_sub_36_U2_2/CO (FADDX1_RVT)                 0.14       4.58 r
+  iSegwayMath_sub_36_U2_3/CO (FADDX1_RVT)                 0.12       4.70 r
+  iSegwayMath_sub_36_U2_4/CO (FADDX1_RVT)                 0.12       4.82 r
+  iSegwayMath_sub_36_U2_5/CO (FADDX1_RVT)                 0.12       4.93 r
+  iSegwayMath_sub_36_U2_6/CO (FADDX1_RVT)                 0.12       5.05 r
+  iSegwayMath_sub_36_U2_7/CO (FADDX1_RVT)                 0.12       5.17 r
+  iSegwayMath_sub_36_U2_8/CO (FADDX1_RVT)                 0.12       5.28 r
+  iSegwayMath_sub_36_U2_9/CO (FADDX1_RVT)                 0.12       5.40 r
+  iSegwayMath_sub_36_U2_10/CO (FADDX1_RVT)                0.12       5.52 r
+  iSegwayMath_sub_36_U2_11/CO (FADDX1_RVT)                0.11       5.63 r
+  iSegwayMath_sub_36_U2_12/Y (XOR3X2_RVT)                 0.12       5.74 f
+  U282/Y (NAND2X0_RVT)                                    0.09       5.83 r
+  U837/Y (INVX0_RVT)                                      0.03       5.87 f
+  U281/Y (OA222X1_RVT)                                    0.09       5.96 f
+  U279/Y (OA21X1_RVT)                                     0.09       6.04 f
+  U277/Y (OA22X1_RVT)                                     0.09       6.13 f
+  U272/Y (NAND4X0_RVT)                                    0.07       6.20 r
+  U809/Y (OR2X2_RVT)                                      0.09       6.29 r
+  U895/Y (INVX1_RVT)                                      0.06       6.34 f
+  U251/Y (AO222X1_RVT)                                    0.10       6.44 f
+  U841/Y (INVX0_RVT)                                      0.05       6.49 r
+  U250/Y (OR2X1_RVT)                                      0.07       6.56 r
+  U248/Y (NAND2X0_RVT)                                    0.09       6.64 f
+  U234/Y (OA22X1_RVT)                                     0.13       6.78 f
+  U233/Y (OA221X1_RVT)                                    0.10       6.88 f
+  U232/Y (OA221X1_RVT)                                    0.08       6.96 f
+  U860/Y (INVX0_RVT)                                      0.04       7.00 r
+  rght_spd[5] (out)                                       0.00       7.00 r
+  data arrival time                                                  7.00
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -7.00
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.25
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: lft_spd[7] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U965/Y (OR4X1_RVT)                                      0.12       2.55 f
+  U561/Y (NAND2X0_RVT)                                    0.05       2.60 r
+  U699/Y (AND2X2_RVT)                                     0.09       2.69 r
+  U531/Y (AO21X1_RVT)                                     0.11       2.80 r
+  U524/Y (AND2X1_RVT)                                     0.07       2.87 r
+  U960/Y (NAND3X0_RVT)                                    0.07       2.95 f
+  U62/Y (XNOR3X2_RVT)                                     0.21       3.16 f
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.19       3.35 r
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.16       3.51 f
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.17       3.69 r
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.85 f
+  U60/Y (XOR3X2_RVT)                                      0.17       4.02 r
+  U59/Y (XOR2X2_RVT)                                      0.14       4.16 f
+  U842/Y (XOR2X2_RVT)                                     0.12       4.28 r
+  U426/Y (NAND3X0_RVT)                                    0.09       4.37 f
+  U425/Y (AND2X1_RVT)                                     0.11       4.48 f
+  iSegwayMath_add_34_U1_2/CO (FADDX1_RVT)                 0.14       4.62 f
+  iSegwayMath_add_34_U1_3/CO (FADDX1_RVT)                 0.11       4.73 f
+  iSegwayMath_add_34_U1_4/CO (FADDX1_RVT)                 0.11       4.84 f
+  iSegwayMath_add_34_U1_5/CO (FADDX1_RVT)                 0.11       4.95 f
+  iSegwayMath_add_34_U1_6/CO (FADDX1_RVT)                 0.11       5.06 f
+  iSegwayMath_add_34_U1_7/CO (FADDX1_RVT)                 0.11       5.17 f
+  iSegwayMath_add_34_U1_8/CO (FADDX1_RVT)                 0.11       5.28 f
+  iSegwayMath_add_34_U1_9/CO (FADDX1_RVT)                 0.11       5.39 f
+  U795/Y (NAND2X0_RVT)                                    0.06       5.45 r
+  U796/Y (NAND3X0_RVT)                                    0.07       5.52 f
+  iSegwayMath_add_34_U1_11/CO (FADDX1_RVT)                0.12       5.64 f
+  U745/Y (XOR3X2_RVT)                                     0.12       5.77 r
+  U969/Y (XOR2X1_RVT)                                     0.16       5.93 f
+  U356/Y (AO21X1_RVT)                                     0.08       6.01 f
+  U786/Y (AO221X1_RVT)                                    0.10       6.12 f
+  U785/Y (OR2X1_RVT)                                      0.06       6.18 f
+  U738/Y (AND2X1_RVT)                                     0.06       6.24 f
+  U787/Y (AND3X1_RVT)                                     0.08       6.33 f
+  U334/Y (AO22X1_RVT)                                     0.07       6.40 f
+  U331/Y (AO21X1_RVT)                                     0.06       6.46 f
+  U329/Y (AO222X1_RVT)                                    0.11       6.56 f
+  U779/Y (NAND2X0_RVT)                                    0.05       6.62 r
+  U976/Y (NAND2X4_RVT)                                    0.09       6.71 f
+  U301/Y (OA22X1_RVT)                                     0.09       6.81 f
+  U973/Y (OAI221X1_RVT)                                   0.11       6.91 r
+  U300/Y (AO221X1_RVT)                                    0.07       6.99 r
+  lft_spd[7] (out)                                        0.00       6.99 r
+  data arrival time                                                  6.99
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -6.99
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.26
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: rght_spd[7]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U894/Y (AND4X1_RVT)                                     0.10       2.53 f
+  U693/Y (OR2X2_RVT)                                      0.07       2.60 f
+  U699/Y (AND2X2_RVT)                                     0.09       2.70 f
+  U528/Y (AO21X1_RVT)                                     0.13       2.83 f
+  U525/Y (NAND2X0_RVT)                                    0.08       2.91 r
+  U920/Y (XOR2X1_RVT)                                     0.13       3.04 f
+  U971/Y (INVX1_RVT)                                      0.05       3.10 r
+  U521/Y (AO22X1_RVT)                                     0.09       3.19 r
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.16       3.35 f
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.17       3.52 r
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.16       3.68 f
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.86 r
+  U60/Y (XOR3X2_RVT)                                      0.17       4.03 f
+  U59/Y (XOR2X2_RVT)                                      0.13       4.17 r
+  U842/Y (XOR2X2_RVT)                                     0.12       4.29 f
+  U426/Y (NAND3X0_RVT)                                    0.07       4.36 r
+  U425/Y (AND2X1_RVT)                                     0.09       4.45 r
+  iSegwayMath_sub_36_U2_2/CO (FADDX1_RVT)                 0.14       4.58 r
+  iSegwayMath_sub_36_U2_3/CO (FADDX1_RVT)                 0.12       4.70 r
+  iSegwayMath_sub_36_U2_4/CO (FADDX1_RVT)                 0.12       4.82 r
+  iSegwayMath_sub_36_U2_5/CO (FADDX1_RVT)                 0.12       4.93 r
+  iSegwayMath_sub_36_U2_6/CO (FADDX1_RVT)                 0.12       5.05 r
+  iSegwayMath_sub_36_U2_7/CO (FADDX1_RVT)                 0.12       5.17 r
+  iSegwayMath_sub_36_U2_8/CO (FADDX1_RVT)                 0.12       5.28 r
+  iSegwayMath_sub_36_U2_9/CO (FADDX1_RVT)                 0.12       5.40 r
+  iSegwayMath_sub_36_U2_10/CO (FADDX1_RVT)                0.12       5.52 r
+  iSegwayMath_sub_36_U2_11/CO (FADDX1_RVT)                0.11       5.63 r
+  iSegwayMath_sub_36_U2_12/Y (XOR3X2_RVT)                 0.12       5.74 f
+  U282/Y (NAND2X0_RVT)                                    0.09       5.83 r
+  U837/Y (INVX0_RVT)                                      0.03       5.87 f
+  U281/Y (OA222X1_RVT)                                    0.09       5.96 f
+  U279/Y (OA21X1_RVT)                                     0.09       6.04 f
+  U277/Y (OA22X1_RVT)                                     0.09       6.13 f
+  U272/Y (NAND4X0_RVT)                                    0.07       6.20 r
+  U809/Y (OR2X2_RVT)                                      0.09       6.29 r
+  U895/Y (INVX1_RVT)                                      0.06       6.34 f
+  U251/Y (AO222X1_RVT)                                    0.10       6.44 f
+  U841/Y (INVX0_RVT)                                      0.05       6.49 r
+  U250/Y (OR2X1_RVT)                                      0.07       6.56 r
+  U248/Y (NAND2X0_RVT)                                    0.09       6.64 f
+  U224/Y (OA22X1_RVT)                                     0.13       6.78 f
+  U839/Y (OAI221X1_RVT)                                   0.12       6.90 r
+  U223/Y (AO221X1_RVT)                                    0.07       6.97 r
+  rght_spd[7] (out)                                       0.00       6.98 r
+  data arrival time                                                  6.98
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -6.98
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.27
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: lft_spd[4] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U965/Y (OR4X1_RVT)                                      0.12       2.55 f
+  U561/Y (NAND2X0_RVT)                                    0.05       2.60 r
+  U699/Y (AND2X2_RVT)                                     0.09       2.69 r
+  U531/Y (AO21X1_RVT)                                     0.11       2.80 r
+  U524/Y (AND2X1_RVT)                                     0.07       2.87 r
+  U960/Y (NAND3X0_RVT)                                    0.07       2.95 f
+  U62/Y (XNOR3X2_RVT)                                     0.21       3.16 f
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.19       3.35 r
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.16       3.51 f
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.17       3.69 r
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.85 f
+  U60/Y (XOR3X2_RVT)                                      0.17       4.02 r
+  U59/Y (XOR2X2_RVT)                                      0.14       4.16 f
+  U842/Y (XOR2X2_RVT)                                     0.12       4.28 r
+  U426/Y (NAND3X0_RVT)                                    0.09       4.37 f
+  U425/Y (AND2X1_RVT)                                     0.11       4.48 f
+  iSegwayMath_add_34_U1_2/CO (FADDX1_RVT)                 0.14       4.62 f
+  iSegwayMath_add_34_U1_3/CO (FADDX1_RVT)                 0.11       4.73 f
+  iSegwayMath_add_34_U1_4/CO (FADDX1_RVT)                 0.11       4.84 f
+  iSegwayMath_add_34_U1_5/CO (FADDX1_RVT)                 0.11       4.95 f
+  iSegwayMath_add_34_U1_6/CO (FADDX1_RVT)                 0.11       5.06 f
+  iSegwayMath_add_34_U1_7/CO (FADDX1_RVT)                 0.11       5.17 f
+  iSegwayMath_add_34_U1_8/CO (FADDX1_RVT)                 0.11       5.28 f
+  iSegwayMath_add_34_U1_9/CO (FADDX1_RVT)                 0.11       5.39 f
+  U795/Y (NAND2X0_RVT)                                    0.06       5.45 r
+  U796/Y (NAND3X0_RVT)                                    0.07       5.52 f
+  iSegwayMath_add_34_U1_11/CO (FADDX1_RVT)                0.12       5.64 f
+  U745/Y (XOR3X2_RVT)                                     0.12       5.77 r
+  U969/Y (XOR2X1_RVT)                                     0.16       5.93 f
+  U356/Y (AO21X1_RVT)                                     0.08       6.01 f
+  U786/Y (AO221X1_RVT)                                    0.10       6.12 f
+  U785/Y (OR2X1_RVT)                                      0.06       6.18 f
+  U738/Y (AND2X1_RVT)                                     0.06       6.24 f
+  U787/Y (AND3X1_RVT)                                     0.08       6.33 f
+  U334/Y (AO22X1_RVT)                                     0.07       6.40 f
+  U331/Y (AO21X1_RVT)                                     0.06       6.46 f
+  U329/Y (AO222X1_RVT)                                    0.11       6.56 f
+  U694/Y (IBUFFX2_RVT)                                    0.08       6.64 r
+  U324/Y (NAND2X0_RVT)                                    0.09       6.73 f
+  U818/Y (INVX1_RVT)                                      0.09       6.82 r
+  U315/Y (AO21X1_RVT)                                     0.07       6.89 r
+  U314/Y (AO221X1_RVT)                                    0.08       6.97 r
+  lft_spd[4] (out)                                        0.00       6.97 r
+  data arrival time                                                  6.97
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -6.97
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.28
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: lft_spd[6] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U965/Y (OR4X1_RVT)                                      0.12       2.55 f
+  U561/Y (NAND2X0_RVT)                                    0.05       2.60 r
+  U699/Y (AND2X2_RVT)                                     0.09       2.69 r
+  U531/Y (AO21X1_RVT)                                     0.11       2.80 r
+  U524/Y (AND2X1_RVT)                                     0.07       2.87 r
+  U960/Y (NAND3X0_RVT)                                    0.07       2.95 f
+  U62/Y (XNOR3X2_RVT)                                     0.21       3.16 f
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.19       3.35 r
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.16       3.51 f
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.17       3.69 r
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.85 f
+  U60/Y (XOR3X2_RVT)                                      0.17       4.02 r
+  U59/Y (XOR2X2_RVT)                                      0.14       4.16 f
+  U842/Y (XOR2X2_RVT)                                     0.12       4.28 r
+  U426/Y (NAND3X0_RVT)                                    0.09       4.37 f
+  U425/Y (AND2X1_RVT)                                     0.11       4.48 f
+  iSegwayMath_add_34_U1_2/CO (FADDX1_RVT)                 0.14       4.62 f
+  iSegwayMath_add_34_U1_3/CO (FADDX1_RVT)                 0.11       4.73 f
+  iSegwayMath_add_34_U1_4/CO (FADDX1_RVT)                 0.11       4.84 f
+  iSegwayMath_add_34_U1_5/CO (FADDX1_RVT)                 0.11       4.95 f
+  iSegwayMath_add_34_U1_6/CO (FADDX1_RVT)                 0.11       5.06 f
+  iSegwayMath_add_34_U1_7/CO (FADDX1_RVT)                 0.11       5.17 f
+  iSegwayMath_add_34_U1_8/CO (FADDX1_RVT)                 0.11       5.28 f
+  iSegwayMath_add_34_U1_9/CO (FADDX1_RVT)                 0.11       5.39 f
+  U795/Y (NAND2X0_RVT)                                    0.06       5.45 r
+  U796/Y (NAND3X0_RVT)                                    0.07       5.52 f
+  iSegwayMath_add_34_U1_11/CO (FADDX1_RVT)                0.12       5.64 f
+  iSegwayMath_add_34_U1_12/Y (XOR3X2_RVT)                 0.10       5.74 r
+  U359/Y (NAND2X0_RVT)                                    0.05       5.79 f
+  U972/Y (INVX0_RVT)                                      0.04       5.84 r
+  U358/Y (AO222X1_RVT)                                    0.10       5.94 r
+  U356/Y (AO21X1_RVT)                                     0.08       6.01 r
+  U786/Y (AO221X1_RVT)                                    0.09       6.11 r
+  U785/Y (OR2X1_RVT)                                      0.06       6.17 r
+  U738/Y (AND2X1_RVT)                                     0.06       6.24 r
+  U787/Y (AND3X1_RVT)                                     0.08       6.32 r
+  U334/Y (AO22X1_RVT)                                     0.08       6.39 r
+  U331/Y (AO21X1_RVT)                                     0.06       6.45 r
+  U329/Y (AO222X1_RVT)                                    0.12       6.57 r
+  U781/Y (NAND2X0_RVT)                                    0.05       6.62 f
+  U729/Y (NAND2X0_RVT)                                    0.06       6.68 r
+  U700/Y (NBUFFX2_RVT)                                    0.07       6.75 r
+  U307/Y (OAI22X1_RVT)                                    0.09       6.84 f
+  U306/Y (NAND2X0_RVT)                                    0.04       6.88 r
+  U304/Y (NAND4X0_RVT)                                    0.07       6.95 f
+  lft_spd[6] (out)                                        0.00       6.95 f
+  data arrival time                                                  6.95
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -6.95
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.30
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: lft_spd[8] (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U965/Y (OR4X1_RVT)                                      0.12       2.55 f
+  U561/Y (NAND2X0_RVT)                                    0.05       2.60 r
+  U699/Y (AND2X2_RVT)                                     0.09       2.69 r
+  U531/Y (AO21X1_RVT)                                     0.11       2.80 r
+  U524/Y (AND2X1_RVT)                                     0.07       2.87 r
+  U960/Y (NAND3X0_RVT)                                    0.07       2.95 f
+  U62/Y (XNOR3X2_RVT)                                     0.21       3.16 f
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.19       3.35 r
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.16       3.51 f
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.17       3.69 r
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.85 f
+  U60/Y (XOR3X2_RVT)                                      0.17       4.02 r
+  U59/Y (XOR2X2_RVT)                                      0.14       4.16 f
+  U842/Y (XOR2X2_RVT)                                     0.12       4.28 r
+  U426/Y (NAND3X0_RVT)                                    0.09       4.37 f
+  U425/Y (AND2X1_RVT)                                     0.11       4.48 f
+  iSegwayMath_add_34_U1_2/CO (FADDX1_RVT)                 0.14       4.62 f
+  iSegwayMath_add_34_U1_3/CO (FADDX1_RVT)                 0.11       4.73 f
+  iSegwayMath_add_34_U1_4/CO (FADDX1_RVT)                 0.11       4.84 f
+  iSegwayMath_add_34_U1_5/CO (FADDX1_RVT)                 0.11       4.95 f
+  iSegwayMath_add_34_U1_6/CO (FADDX1_RVT)                 0.11       5.06 f
+  iSegwayMath_add_34_U1_7/CO (FADDX1_RVT)                 0.11       5.17 f
+  iSegwayMath_add_34_U1_8/CO (FADDX1_RVT)                 0.11       5.28 f
+  iSegwayMath_add_34_U1_9/CO (FADDX1_RVT)                 0.11       5.39 f
+  U795/Y (NAND2X0_RVT)                                    0.06       5.45 r
+  U796/Y (NAND3X0_RVT)                                    0.07       5.52 f
+  iSegwayMath_add_34_U1_11/CO (FADDX1_RVT)                0.12       5.64 f
+  iSegwayMath_add_34_U1_12/Y (XOR3X2_RVT)                 0.10       5.74 r
+  U359/Y (NAND2X0_RVT)                                    0.05       5.79 f
+  U972/Y (INVX0_RVT)                                      0.04       5.84 r
+  U358/Y (AO222X1_RVT)                                    0.10       5.94 r
+  U356/Y (AO21X1_RVT)                                     0.08       6.01 r
+  U786/Y (AO221X1_RVT)                                    0.09       6.11 r
+  U785/Y (OR2X1_RVT)                                      0.06       6.17 r
+  U738/Y (AND2X1_RVT)                                     0.06       6.24 r
+  U787/Y (AND3X1_RVT)                                     0.08       6.32 r
+  U334/Y (AO22X1_RVT)                                     0.08       6.39 r
+  U331/Y (AO21X1_RVT)                                     0.06       6.45 r
+  U329/Y (AO222X1_RVT)                                    0.12       6.57 r
+  U781/Y (NAND2X0_RVT)                                    0.05       6.62 f
+  U729/Y (NAND2X0_RVT)                                    0.06       6.68 r
+  U700/Y (NBUFFX2_RVT)                                    0.07       6.75 r
+  U298/Y (OAI22X1_RVT)                                    0.09       6.84 f
+  U297/Y (NAND2X0_RVT)                                    0.04       6.88 r
+  U295/Y (NAND4X0_RVT)                                    0.07       6.95 f
+  lft_spd[8] (out)                                        0.00       6.95 f
+  data arrival time                                                  6.95
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -6.95
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.30
+
+
+  Startpoint: ptch[9] (input port clocked by clk)
+  Endpoint: rght_spd[9]
+            (output port clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  input external delay                                    0.30       0.30 f
+  ptch[9] (in)                                            0.01       0.31 f
+  U772/Y (OR3X1_RVT)                                      0.08       0.39 f
+  U771/Y (OR3X1_RVT)                                      0.07       0.46 f
+  U673/Y (NAND2X0_RVT)                                    0.06       0.52 r
+  U698/Y (AND2X2_RVT)                                     0.09       0.61 r
+  U802/Y (AO21X1_RVT)                                     0.11       0.72 r
+  U649/Y (AND2X1_RVT)                                     0.07       0.79 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_1/CO (FADDX1_RVT)
+                                                          0.11       0.90 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_2/CO (FADDX1_RVT)
+                                                          0.12       1.02 r
+  U751/Y (NAND2X0_RVT)                                    0.05       1.07 f
+  U753/Y (NAND3X0_RVT)                                    0.06       1.13 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_4/CO (FADDX1_RVT)
+                                                          0.12       1.25 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_5/CO (FADDX1_RVT)
+                                                          0.12       1.37 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_6/CO (FADDX1_RVT)
+                                                          0.12       1.48 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_7/CO (FADDX1_RVT)
+                                                          0.12       1.60 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_8/CO (FADDX1_RVT)
+                                                          0.12       1.71 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_9/CO (FADDX1_RVT)
+                                                          0.12       1.83 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_10/CO (FADDX1_RVT)
+                                                          0.12       1.95 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_11/CO (FADDX1_RVT)
+                                                          0.12       2.07 r
+  U776/Y (NAND2X0_RVT)                                    0.05       2.12 f
+  U778/Y (NAND3X0_RVT)                                    0.07       2.18 r
+  iPID_add_0_root_add_0_root_add_25_2_U1_13/CO (FADDX1_RVT)
+                                                          0.12       2.31 r
+  U803/Y (XNOR2X2_RVT)                                    0.13       2.43 f
+  U894/Y (AND4X1_RVT)                                     0.10       2.53 f
+  U693/Y (OR2X2_RVT)                                      0.07       2.60 f
+  U699/Y (AND2X2_RVT)                                     0.09       2.70 f
+  U528/Y (AO21X1_RVT)                                     0.13       2.83 f
+  U525/Y (NAND2X0_RVT)                                    0.08       2.91 r
+  U920/Y (XOR2X1_RVT)                                     0.13       3.04 f
+  U971/Y (INVX1_RVT)                                      0.05       3.10 r
+  U521/Y (AO22X1_RVT)                                     0.09       3.19 r
+  iSegwayMath_mult_25_S2_3_7/S (FADDX1_RVT)               0.16       3.35 f
+  iSegwayMath_mult_25_S2_4_6/S (FADDX1_RVT)               0.17       3.52 r
+  iSegwayMath_mult_25_S2_5_5/S (FADDX1_RVT)               0.16       3.68 f
+  iSegwayMath_mult_25_S2_6_4/S (FADDX1_RVT)               0.17       3.86 r
+  U60/Y (XOR3X2_RVT)                                      0.17       4.03 f
+  U59/Y (XOR2X2_RVT)                                      0.13       4.17 r
+  U842/Y (XOR2X2_RVT)                                     0.12       4.29 f
+  U426/Y (NAND3X0_RVT)                                    0.07       4.36 r
+  U425/Y (AND2X1_RVT)                                     0.09       4.45 r
+  iSegwayMath_sub_36_U2_2/CO (FADDX1_RVT)                 0.14       4.58 r
+  iSegwayMath_sub_36_U2_3/CO (FADDX1_RVT)                 0.12       4.70 r
+  iSegwayMath_sub_36_U2_4/CO (FADDX1_RVT)                 0.12       4.82 r
+  iSegwayMath_sub_36_U2_5/CO (FADDX1_RVT)                 0.12       4.93 r
+  iSegwayMath_sub_36_U2_6/CO (FADDX1_RVT)                 0.12       5.05 r
+  iSegwayMath_sub_36_U2_7/CO (FADDX1_RVT)                 0.12       5.17 r
+  iSegwayMath_sub_36_U2_8/CO (FADDX1_RVT)                 0.12       5.28 r
+  iSegwayMath_sub_36_U2_9/CO (FADDX1_RVT)                 0.12       5.40 r
+  iSegwayMath_sub_36_U2_10/CO (FADDX1_RVT)                0.12       5.52 r
+  iSegwayMath_sub_36_U2_11/CO (FADDX1_RVT)                0.11       5.63 r
+  iSegwayMath_sub_36_U2_12/Y (XOR3X2_RVT)                 0.12       5.74 f
+  U282/Y (NAND2X0_RVT)                                    0.09       5.83 r
+  U281/Y (OA222X1_RVT)                                    0.10       5.93 r
+  U279/Y (OA21X1_RVT)                                     0.08       6.01 r
+  U277/Y (OA22X1_RVT)                                     0.08       6.09 r
+  U272/Y (NAND4X0_RVT)                                    0.09       6.17 f
+  U809/Y (OR2X2_RVT)                                      0.10       6.27 f
+  U895/Y (INVX1_RVT)                                      0.06       6.33 r
+  U251/Y (AO222X1_RVT)                                    0.11       6.44 r
+  U841/Y (INVX0_RVT)                                      0.05       6.49 f
+  U250/Y (OR2X1_RVT)                                      0.07       6.56 f
+  U248/Y (NAND2X0_RVT)                                    0.10       6.66 r
+  U849/Y (INVX1_RVT)                                      0.08       6.74 f
+  U216/Y (AO22X1_RVT)                                     0.09       6.83 f
+  U215/Y (NAND2X0_RVT)                                    0.05       6.88 r
+  U213/Y (NAND4X0_RVT)                                    0.07       6.95 f
+  rght_spd[9] (out)                                       0.00       6.95 f
+  data arrival time                                                  6.95
+
+  clock clk (rise edge)                                   8.00       8.00
+  clock network delay (ideal)                             0.00       8.00
+  output external delay                                  -0.75       7.25
+  data required time                                                 7.25
+  --------------------------------------------------------------------------
+  data required time                                                 7.25
+  data arrival time                                                 -6.95
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.30
+
+
+1

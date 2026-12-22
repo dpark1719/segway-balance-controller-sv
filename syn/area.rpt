@@ -1,0 +1,30 @@
+ 
+****************************************
+Report : area
+Design : balance_cntrl
+Version: Y-2026.03
+Date   : Wed Oct 28 10:25:33 2026
+****************************************
+
+Library(s) Used:
+
+    saed32rvt_tt0p85v25c (File: /srv/auto/apps/saed32_edk/2023/lib/stdcell_rvt/db_nldm/saed32rvt_tt0p85v25c.db)
+
+Number of ports:                           75
+Number of nets:                          1151
+Number of cells:                          953
+Number of combinational cells:            907
+Number of sequential cells:                45
+Number of macros/black boxes:               0
+Number of buf/inv:                        118
+Number of references:                      54
+
+Combinational area:               2524.920625
+Buf/Inv area:                      171.038913
+Noncombinational area:             321.238021
+Macro/Black Box area:                0.000000
+Net Interconnect area:             538.762669
+
+Total cell area:                  2846.158647
+Total area:                       3384.921316
+1

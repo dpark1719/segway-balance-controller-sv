@@ -1,0 +1,1786 @@
+/////////////////////////////////////////////////////////////
+// Created by: Synopsys DC Expert(TM) in wire load mode
+// Version   : Y-2026.03
+// Date      : Wed Oct 28 10:25:33 2026
+/////////////////////////////////////////////////////////////
+
+
+module balance_cntrl ( clk, rst_n, vld, ptch, ptch_rt, pwr_up, rider_off, 
+        steer_pot, en_steer, lft_spd, rght_spd, too_fast );
+  input [15:0] ptch;
+  input [15:0] ptch_rt;
+  input [11:0] steer_pot;
+  output [11:0] lft_spd;
+  output [11:0] rght_spd;
+  input clk, rst_n, vld, pwr_up, rider_off, en_steer;
+  output too_fast;
+  wire   iPID_n37, iPID_N12, iPID_N13, iPID_N14, iPID_N15, iPID_N16, iPID_N17,
+         iPID_N18, iPID_N19, iPID_N20, iPID_N21, iPID_N22, iPID_N23, iPID_N24,
+         iPID_N25, iPID_n97, iPID_n96, iPID_n95, iPID_n94, iPID_n93, iPID_n92,
+         iPID_n91, iPID_n90, iPID_n89, iPID_n88, iPID_n87, iPID_n86, iPID_n85,
+         iPID_n84, iPID_n83, iPID_n82, iPID_n81, iPID_n80, iPID_n79, iPID_n78,
+         iPID_n77, iPID_n76, iPID_n75, iPID_n74, iPID_n73, iPID_n72, iPID_n71,
+         iPID_n70, iPID_n69, iPID_n68, iPID_n67, iPID_n66, iPID_n65, iPID_n64,
+         iPID_n63, iPID_n62, iPID_n61, iPID_n60, iPID_n59, iPID_n58, iPID_n57,
+         iPID_n56, iPID_n55, iPID_n54, iPID_n53, iPID_N91, iPID_N90, iPID_N89,
+         iPID_N88, iPID_N87, iPID_N86, iPID_N85, iPID_N84, iPID_N83, iPID_N82,
+         iPID_N81, iPID_N80, iPID_N79, iPID_N78, iPID_N77, iPID_N76, iPID_N75,
+         iPID_N74, iPID_N73, iPID_N72, iPID_N71, iPID_N70, iPID_N69, iPID_N68,
+         iPID_N67, iPID_D_term_1_, iPID_D_term_2_, iPID_D_term_3_,
+         iPID_D_term_4_, iPID_D_term_5_, iPID_D_term_6_, iPID_D_term_7_,
+         iPID_D_term_8_, iPID_D_term_9_, iPID_D_term_12_,
+         iPID_mult_23_CARRYB_3__0_, iPID_mult_23_CARRYB_4__0_,
+         iPID_mult_23_CARRYB_5__0_, iPID_mult_23_CARRYB_6__0_,
+         iPID_mult_23_CARRYB_7__0_, iPID_mult_23_CARRYB_8__0_,
+         iSegwayMath_N154, iSegwayMath_N153, iSegwayMath_N119, iSegwayMath_N80,
+         iSegwayMath_N79, iSegwayMath_N45, iSegwayMath_mult_31_CARRYB_1__0_,
+         iSegwayMath_mult_31_CARRYB_2__0_, iSegwayMath_mult_31_CARRYB_3__0_,
+         iSegwayMath_mult_31_CARRYB_4__0_, iSegwayMath_mult_31_CARRYB_5__0_,
+         iSegwayMath_mult_31_CARRYB_6__0_, iSegwayMath_mult_31_CARRYB_7__0_,
+         iSegwayMath_mult_31_CARRYB_8__0_, iSegwayMath_mult_31_CARRYB_9__0_,
+         iSegwayMath_mult_31_CARRYB_10__0_, iSegwayMath_mult_31_CARRYB_11__0_,
+         iSegwayMath_mult_25_A2_9_, iSegwayMath_mult_25_A1_7_,
+         iSegwayMath_mult_25_A1_8_, iSegwayMath_mult_25_SUMB_1__1_,
+         iSegwayMath_mult_25_SUMB_1__2_, iSegwayMath_mult_25_SUMB_1__3_,
+         iSegwayMath_mult_25_SUMB_1__4_, iSegwayMath_mult_25_SUMB_1__5_,
+         iSegwayMath_mult_25_SUMB_1__6_, iSegwayMath_mult_25_SUMB_1__7_,
+         iSegwayMath_mult_25_SUMB_1__10_, iSegwayMath_mult_25_SUMB_2__1_,
+         iSegwayMath_mult_25_SUMB_2__2_, iSegwayMath_mult_25_SUMB_2__3_,
+         iSegwayMath_mult_25_SUMB_2__4_, iSegwayMath_mult_25_SUMB_2__5_,
+         iSegwayMath_mult_25_SUMB_2__6_, iSegwayMath_mult_25_SUMB_2__7_,
+         iSegwayMath_mult_25_SUMB_2__8_, iSegwayMath_mult_25_SUMB_2__9_,
+         iSegwayMath_mult_25_SUMB_2__10_, iSegwayMath_mult_25_SUMB_3__1_,
+         iSegwayMath_mult_25_SUMB_3__2_, iSegwayMath_mult_25_SUMB_3__3_,
+         iSegwayMath_mult_25_SUMB_3__4_, iSegwayMath_mult_25_SUMB_3__5_,
+         iSegwayMath_mult_25_SUMB_3__6_, iSegwayMath_mult_25_SUMB_3__7_,
+         iSegwayMath_mult_25_SUMB_3__8_, iSegwayMath_mult_25_SUMB_3__9_,
+         iSegwayMath_mult_25_SUMB_3__10_, iSegwayMath_mult_25_SUMB_4__1_,
+         iSegwayMath_mult_25_SUMB_4__2_, iSegwayMath_mult_25_SUMB_4__3_,
+         iSegwayMath_mult_25_SUMB_4__4_, iSegwayMath_mult_25_SUMB_4__5_,
+         iSegwayMath_mult_25_SUMB_4__6_, iSegwayMath_mult_25_SUMB_4__8_,
+         iSegwayMath_mult_25_SUMB_4__9_, iSegwayMath_mult_25_SUMB_4__10_,
+         iSegwayMath_mult_25_SUMB_5__1_, iSegwayMath_mult_25_SUMB_5__2_,
+         iSegwayMath_mult_25_SUMB_5__3_, iSegwayMath_mult_25_SUMB_5__4_,
+         iSegwayMath_mult_25_SUMB_5__5_, iSegwayMath_mult_25_SUMB_5__7_,
+         iSegwayMath_mult_25_SUMB_5__8_, iSegwayMath_mult_25_SUMB_5__9_,
+         iSegwayMath_mult_25_SUMB_5__10_, iSegwayMath_mult_25_SUMB_6__1_,
+         iSegwayMath_mult_25_SUMB_6__2_, iSegwayMath_mult_25_SUMB_6__3_,
+         iSegwayMath_mult_25_SUMB_6__4_, iSegwayMath_mult_25_SUMB_6__5_,
+         iSegwayMath_mult_25_SUMB_6__6_, iSegwayMath_mult_25_SUMB_6__7_,
+         iSegwayMath_mult_25_SUMB_6__8_, iSegwayMath_mult_25_SUMB_6__9_,
+         iSegwayMath_mult_25_SUMB_6__10_, iSegwayMath_mult_25_SUMB_7__1_,
+         iSegwayMath_mult_25_SUMB_7__2_, iSegwayMath_mult_25_SUMB_7__4_,
+         iSegwayMath_mult_25_SUMB_7__5_, iSegwayMath_mult_25_SUMB_7__6_,
+         iSegwayMath_mult_25_SUMB_7__7_, iSegwayMath_mult_25_SUMB_7__8_,
+         iSegwayMath_mult_25_SUMB_7__9_, iSegwayMath_mult_25_SUMB_7__10_,
+         iSegwayMath_mult_25_SUMB_8__2_, iSegwayMath_mult_25_SUMB_8__3_,
+         iSegwayMath_mult_25_CARRYB_1__0_, iSegwayMath_mult_25_CARRYB_1__1_,
+         iSegwayMath_mult_25_CARRYB_1__2_, iSegwayMath_mult_25_CARRYB_1__3_,
+         iSegwayMath_mult_25_CARRYB_1__4_, iSegwayMath_mult_25_CARRYB_1__5_,
+         iSegwayMath_mult_25_CARRYB_1__6_, iSegwayMath_mult_25_CARRYB_1__9_,
+         iSegwayMath_mult_25_CARRYB_1__10_, iSegwayMath_mult_25_CARRYB_2__0_,
+         iSegwayMath_mult_25_CARRYB_2__1_, iSegwayMath_mult_25_CARRYB_2__2_,
+         iSegwayMath_mult_25_CARRYB_2__3_, iSegwayMath_mult_25_CARRYB_2__4_,
+         iSegwayMath_mult_25_CARRYB_2__5_, iSegwayMath_mult_25_CARRYB_2__6_,
+         iSegwayMath_mult_25_CARRYB_2__7_, iSegwayMath_mult_25_CARRYB_2__8_,
+         iSegwayMath_mult_25_CARRYB_2__9_, iSegwayMath_mult_25_CARRYB_2__10_,
+         iSegwayMath_mult_25_CARRYB_3__0_, iSegwayMath_mult_25_CARRYB_3__1_,
+         iSegwayMath_mult_25_CARRYB_3__2_, iSegwayMath_mult_25_CARRYB_3__3_,
+         iSegwayMath_mult_25_CARRYB_3__4_, iSegwayMath_mult_25_CARRYB_3__5_,
+         iSegwayMath_mult_25_CARRYB_3__6_, iSegwayMath_mult_25_CARRYB_3__7_,
+         iSegwayMath_mult_25_CARRYB_3__8_, iSegwayMath_mult_25_CARRYB_3__9_,
+         iSegwayMath_mult_25_CARRYB_3__10_, iSegwayMath_mult_25_CARRYB_4__0_,
+         iSegwayMath_mult_25_CARRYB_4__1_, iSegwayMath_mult_25_CARRYB_4__2_,
+         iSegwayMath_mult_25_CARRYB_4__3_, iSegwayMath_mult_25_CARRYB_4__4_,
+         iSegwayMath_mult_25_CARRYB_4__5_, iSegwayMath_mult_25_CARRYB_4__6_,
+         iSegwayMath_mult_25_CARRYB_4__7_, iSegwayMath_mult_25_CARRYB_4__8_,
+         iSegwayMath_mult_25_CARRYB_4__9_, iSegwayMath_mult_25_CARRYB_4__10_,
+         iSegwayMath_mult_25_CARRYB_5__0_, iSegwayMath_mult_25_CARRYB_5__1_,
+         iSegwayMath_mult_25_CARRYB_5__2_, iSegwayMath_mult_25_CARRYB_5__3_,
+         iSegwayMath_mult_25_CARRYB_5__4_, iSegwayMath_mult_25_CARRYB_5__5_,
+         iSegwayMath_mult_25_CARRYB_5__6_, iSegwayMath_mult_25_CARRYB_5__7_,
+         iSegwayMath_mult_25_CARRYB_5__8_, iSegwayMath_mult_25_CARRYB_5__9_,
+         iSegwayMath_mult_25_CARRYB_5__10_, iSegwayMath_mult_25_CARRYB_6__0_,
+         iSegwayMath_mult_25_CARRYB_6__1_, iSegwayMath_mult_25_CARRYB_6__2_,
+         iSegwayMath_mult_25_CARRYB_6__3_, iSegwayMath_mult_25_CARRYB_6__4_,
+         iSegwayMath_mult_25_CARRYB_6__5_, iSegwayMath_mult_25_CARRYB_6__6_,
+         iSegwayMath_mult_25_CARRYB_6__7_, iSegwayMath_mult_25_CARRYB_6__8_,
+         iSegwayMath_mult_25_CARRYB_6__9_, iSegwayMath_mult_25_CARRYB_6__10_,
+         iSegwayMath_mult_25_CARRYB_7__0_, iSegwayMath_mult_25_CARRYB_7__1_,
+         iSegwayMath_mult_25_CARRYB_7__2_, iSegwayMath_mult_25_CARRYB_7__3_,
+         iSegwayMath_mult_25_CARRYB_7__4_, iSegwayMath_mult_25_CARRYB_7__5_,
+         iSegwayMath_mult_25_CARRYB_7__6_, iSegwayMath_mult_25_CARRYB_7__7_,
+         iSegwayMath_mult_25_CARRYB_7__8_, iSegwayMath_mult_25_CARRYB_7__9_,
+         iSegwayMath_mult_25_CARRYB_7__10_, iSegwayMath_mult_25_CARRYB_8__1_,
+         iSegwayMath_mult_25_CARRYB_8__3_, iSegwayMath_mult_25_ab_1__11_,
+         iSegwayMath_mult_25_ab_2__0_, iSegwayMath_mult_25_ab_2__1_,
+         iSegwayMath_mult_25_ab_2__2_, iSegwayMath_mult_25_ab_2__3_,
+         iSegwayMath_mult_25_ab_2__4_, iSegwayMath_mult_25_ab_2__5_,
+         iSegwayMath_mult_25_ab_2__6_, iSegwayMath_mult_25_ab_2__9_,
+         iSegwayMath_mult_25_ab_2__10_, iSegwayMath_mult_25_ab_2__11_,
+         iSegwayMath_mult_25_ab_3__0_, iSegwayMath_mult_25_ab_3__1_,
+         iSegwayMath_mult_25_ab_3__2_, iSegwayMath_mult_25_ab_3__3_,
+         iSegwayMath_mult_25_ab_3__4_, iSegwayMath_mult_25_ab_3__5_,
+         iSegwayMath_mult_25_ab_3__6_, iSegwayMath_mult_25_ab_3__7_,
+         iSegwayMath_mult_25_ab_3__8_, iSegwayMath_mult_25_ab_3__9_,
+         iSegwayMath_mult_25_ab_3__10_, iSegwayMath_mult_25_ab_3__11_,
+         iSegwayMath_mult_25_ab_4__0_, iSegwayMath_mult_25_ab_4__1_,
+         iSegwayMath_mult_25_ab_4__2_, iSegwayMath_mult_25_ab_4__3_,
+         iSegwayMath_mult_25_ab_4__4_, iSegwayMath_mult_25_ab_4__5_,
+         iSegwayMath_mult_25_ab_4__6_, iSegwayMath_mult_25_ab_4__8_,
+         iSegwayMath_mult_25_ab_4__9_, iSegwayMath_mult_25_ab_4__10_,
+         iSegwayMath_mult_25_ab_4__11_, iSegwayMath_mult_25_ab_5__0_,
+         iSegwayMath_mult_25_ab_5__1_, iSegwayMath_mult_25_ab_5__2_,
+         iSegwayMath_mult_25_ab_5__3_, iSegwayMath_mult_25_ab_5__4_,
+         iSegwayMath_mult_25_ab_5__5_, iSegwayMath_mult_25_ab_5__7_,
+         iSegwayMath_mult_25_ab_5__8_, iSegwayMath_mult_25_ab_5__9_,
+         iSegwayMath_mult_25_ab_5__10_, iSegwayMath_mult_25_ab_5__11_,
+         iSegwayMath_mult_25_ab_6__0_, iSegwayMath_mult_25_ab_6__1_,
+         iSegwayMath_mult_25_ab_6__2_, iSegwayMath_mult_25_ab_6__3_,
+         iSegwayMath_mult_25_ab_6__4_, iSegwayMath_mult_25_ab_6__6_,
+         iSegwayMath_mult_25_ab_6__7_, iSegwayMath_mult_25_ab_6__8_,
+         iSegwayMath_mult_25_ab_6__9_, iSegwayMath_mult_25_ab_6__10_,
+         iSegwayMath_mult_25_ab_6__11_, iSegwayMath_mult_25_ab_7__0_,
+         iSegwayMath_mult_25_ab_7__1_, iSegwayMath_mult_25_ab_7__2_,
+         iSegwayMath_mult_25_ab_7__4_, iSegwayMath_mult_25_ab_7__5_,
+         iSegwayMath_mult_25_ab_7__6_, iSegwayMath_mult_25_ab_7__7_,
+         iSegwayMath_mult_25_ab_7__8_, iSegwayMath_mult_25_ab_7__9_,
+         iSegwayMath_mult_25_ab_7__10_, n3, n4, n5, n6, n7, n8, n9, n11, n12,
+         n13, n14, n15, n16, n17, n18, n19, n20, n21, n22, n23, n24, n25, n26,
+         n27, n28, n29, n30, n31, n32, n33, n34, n35, n37, n38, n39, n40, n41,
+         n42, n43, n44, n45, n46, n47, n48, n49, n50, n51, n52, n53, n54, n55,
+         n56, n57, n58, n59, n60, n61, n62, n63, n64, n65, n66, n67, n68, n69,
+         n70, n71, n72, n73, n74, n76, n77, n78, n79, n81, n82, n83, n85, n86,
+         n87, n88, n89, n90, n91, n93, n94, n95, n96, n97, n98, n99, n100,
+         n101, n102, n103, n104, n105, n107, n108, n109, n110, n111, n112,
+         n113, n114, n115, n116, n117, n118, n119, n120, n121, n122, n123,
+         n124, n125, n126, n127, n128, n129, n130, n131, n132, n133, n134,
+         n135, n136, n137, n138, n139, n140, n141, n142, n143, n144, n145,
+         n146, n147, n148, n149, n150, n151, n152, n153, n154, n155, n156,
+         n157, n158, n159, n160, n161, n162, n163, n164, n165, n166, n167,
+         n168, n169, n170, n171, n172, n173, n174, n175, n176, n177, n178,
+         n179, n180, n181, n182, n183, n184, n185, n186, n187, n188, n189,
+         n190, n191, n192, n193, n194, n195, n196, n197, n198, n199, n200,
+         n201, n202, n203, n204, n205, n206, n207, n208, n209, n210, n211,
+         n212, n213, n214, n215, n216, n217, n218, n219, n220, n221, n222,
+         n223, n224, n225, n226, n227, n228, n229, n230, n231, n232, n233,
+         n234, n235, n236, n237, n238, n239, n240, n241, n242, n243, n244,
+         n245, n246, n247, n248, n250, n251, n252, n253, n254, n255, n256,
+         n257, n258, n259, n260, n261, n262, n263, n264, n265, n266, n267,
+         n268, n269, n270, n271, n272, n273, n274, n275, n276, n277, n278,
+         n279, n280, n281, n282, n283, n284, n285, n286, n287, n288, n289,
+         n290, n291, n292, n293, n294, n295, n296, n297, n298, n299, n300,
+         n301, n302, n303, n304, n305, n306, n307, n308, n309, n310, n311,
+         n312, n313, n314, n315, n316, n317, n318, n319, n320, n321, n322,
+         n323, n324, n325, n326, n327, n328, n329, n330, n331, n332, n333,
+         n334, n335, n336, n337, n338, n339, n340, n341, n342, n343, n344,
+         n345, n346, n347, n348, n349, n350, n351, n352, n353, n354, n355,
+         n356, n357, n358, n359, n360, n361, n362, n363, n364, n365, n366,
+         n367, n368, n369, n370, n371, n372, n373, n374, n375, n376, n377,
+         n378, n379, n380, n381, n382, n383, n384, n385, n386, n387, n388,
+         n389, n390, n391, n392, n393, n394, n395, n396, n397, n398, n399,
+         n400, n401, n402, n403, n404, n405, n406, n407, n408, n409, n410,
+         n411, n412, n413, n414, n416, n417, n418, n420, n421, n422, n423,
+         n424, n425, n426, n427, n428, n429, n430, n431, n432, n433, n434,
+         n435, n436, n437, n438, n439, n440, n441, n442, n443, n444, n445,
+         n446, n447, n448, n449, n450, n451, n452, n454, n455, n456, n457,
+         n458, n459, n460, n461, n462, n463, n464, n465, n466, n467, n468,
+         n469, n470, n471, n472, n473, n474, n475, n476, n477, n478, n479,
+         n480, n481, n482, n483, n484, n485, n486, n487, n488, n489, n490,
+         n491, n492, n493, n494, n495, n496, n497, n498, n499, n500, n501,
+         n502, n503, n504, n505, n506, n507, n508, n509, n510, n511, n512,
+         n513, n514, n515, n516, n517, n518, n519, n520, n521, n522, n523,
+         n524, n525, n526, n527, n528, n529, n530;
+  wire   [7:0] ss_tmr;
+  wire   [15:2] iPID_add_1_root_add_0_root_add_25_2_carry;
+  wire   [18:1] iPID_long_tmr;
+  wire   [13:1] iPID_PID_sum;
+  wire   [12:3] iPID_P_term;
+  wire   [17:0] iPID_integrator_sum;
+  wire   [8:0] iPID_ptch_err_sat;
+  wire   [10:1] iPID_I_term;
+  wire   [5:0] iPID_integrator;
+  wire   [26:2] iPID_add_54_S2_carry;
+  wire   [17:1] iPID_add_20_carry;
+  wire   [14:1] iPID_add_0_root_add_0_root_add_25_2_carry;
+  wire   [11:3] iSegwayMath_rght_torque;
+  wire   [11:3] iSegwayMath_lft_torque;
+  wire   [11:4] iSegwayMath_steer_product;
+  wire   [11:1] iSegwayMath_steer_offset;
+  wire   [19:10] iSegwayMath_soft_start_product;
+  wire   [12:1] iSegwayMath_sub_36_carry;
+  wire   [12:1] iSegwayMath_add_34_carry;
+
+  DFFARX2_RVT iPID_integrator_reg_17_ ( .D(iPID_n96), .CLK(clk), .RSTB(n530), 
+        .Q(iPID_n37), .QN(n478) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_13 ( .A(iPID_n37), .B(
+        iPID_D_term_12_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[13]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[14]), .S(iPID_N24) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_12 ( .A(iPID_n37), .B(
+        iPID_D_term_12_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[12]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[13]), .S(iPID_N23) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_11 ( .A(iPID_n37), .B(
+        iPID_D_term_12_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[11]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[12]), .S(iPID_N22) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_10 ( .A(iPID_I_term[10]), 
+        .B(iPID_D_term_12_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[10]), .CO(iPID_add_1_root_add_0_root_add_25_2_carry[11]), .S(iPID_N21) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_9 ( .A(iPID_I_term[9]), 
+        .B(iPID_D_term_9_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[9]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[10]), .S(iPID_N20) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_8 ( .A(iPID_I_term[8]), 
+        .B(iPID_D_term_8_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[8]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[9]), .S(iPID_N19) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_7 ( .A(iPID_I_term[7]), 
+        .B(iPID_D_term_7_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[7]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[8]), .S(iPID_N18) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_6 ( .A(iPID_I_term[6]), 
+        .B(iPID_D_term_6_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[6]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[7]), .S(iPID_N17) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_5 ( .A(iPID_I_term[5]), 
+        .B(iPID_D_term_5_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[5]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[6]), .S(iPID_N16) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_4 ( .A(iPID_I_term[4]), 
+        .B(iPID_D_term_4_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[4]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[5]), .S(iPID_N15) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_2 ( .A(iPID_I_term[2]), 
+        .B(iPID_D_term_2_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[2]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[3]), .S(iPID_N13) );
+  DFFARX1_RVT iPID_long_tmr_reg_25_ ( .D(iPID_n77), .CLK(clk), .RSTB(n530), 
+        .Q(ss_tmr[6]) );
+  DFFARX1_RVT iPID_long_tmr_reg_24_ ( .D(iPID_n76), .CLK(clk), .RSTB(n530), 
+        .Q(ss_tmr[5]) );
+  DFFARX1_RVT iPID_long_tmr_reg_23_ ( .D(iPID_n75), .CLK(clk), .RSTB(n530), 
+        .Q(ss_tmr[4]) );
+  DFFARX1_RVT iPID_long_tmr_reg_22_ ( .D(iPID_n74), .CLK(clk), .RSTB(n530), 
+        .Q(ss_tmr[3]) );
+  DFFARX1_RVT iPID_long_tmr_reg_21_ ( .D(iPID_n73), .CLK(clk), .RSTB(n529), 
+        .Q(ss_tmr[2]) );
+  DFFARX1_RVT iPID_long_tmr_reg_19_ ( .D(iPID_n71), .CLK(clk), .RSTB(n529), 
+        .Q(ss_tmr[0]) );
+  DFFARX1_RVT iPID_long_tmr_reg_18_ ( .D(iPID_n70), .CLK(clk), .RSTB(n530), 
+        .Q(iPID_long_tmr[18]) );
+  DFFARX1_RVT iPID_long_tmr_reg_17_ ( .D(iPID_n69), .CLK(clk), .RSTB(n530), 
+        .Q(iPID_long_tmr[17]) );
+  DFFARX1_RVT iPID_long_tmr_reg_16_ ( .D(iPID_n68), .CLK(clk), .RSTB(n530), 
+        .Q(iPID_long_tmr[16]) );
+  DFFARX1_RVT iPID_long_tmr_reg_15_ ( .D(iPID_n67), .CLK(clk), .RSTB(n530), 
+        .Q(iPID_long_tmr[15]) );
+  DFFARX1_RVT iPID_long_tmr_reg_14_ ( .D(iPID_n66), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_long_tmr[14]) );
+  DFFARX1_RVT iPID_long_tmr_reg_13_ ( .D(iPID_n65), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_long_tmr[13]) );
+  DFFARX1_RVT iPID_long_tmr_reg_12_ ( .D(iPID_n64), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_long_tmr[12]) );
+  DFFARX1_RVT iPID_long_tmr_reg_11_ ( .D(iPID_n63), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_long_tmr[11]) );
+  DFFARX1_RVT iPID_long_tmr_reg_10_ ( .D(iPID_n62), .CLK(clk), .RSTB(n529), 
+        .Q(iPID_long_tmr[10]) );
+  DFFARX1_RVT iPID_long_tmr_reg_9_ ( .D(iPID_n61), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[9]) );
+  DFFARX1_RVT iPID_long_tmr_reg_8_ ( .D(iPID_n60), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[8]) );
+  DFFARX1_RVT iPID_long_tmr_reg_7_ ( .D(iPID_n59), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[7]) );
+  DFFARX1_RVT iPID_long_tmr_reg_6_ ( .D(iPID_n58), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[6]) );
+  DFFARX1_RVT iPID_long_tmr_reg_5_ ( .D(iPID_n57), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[5]) );
+  DFFARX1_RVT iPID_long_tmr_reg_4_ ( .D(iPID_n56), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[4]) );
+  DFFARX1_RVT iPID_long_tmr_reg_3_ ( .D(iPID_n55), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[3]) );
+  DFFARX1_RVT iPID_long_tmr_reg_2_ ( .D(iPID_n54), .CLK(clk), .RSTB(n529), .Q(
+        iPID_long_tmr[2]) );
+  DFFARX1_RVT iPID_long_tmr_reg_1_ ( .D(iPID_n53), .CLK(clk), .RSTB(n527), .Q(
+        iPID_long_tmr[1]) );
+  DFFARX1_RVT iPID_long_tmr_reg_26_ ( .D(iPID_n78), .CLK(clk), .RSTB(n527), 
+        .Q(ss_tmr[7]) );
+  DFFARX1_RVT iPID_long_tmr_reg_0_ ( .D(iPID_n79), .CLK(clk), .RSTB(n527), .Q(
+        n107), .QN(n462) );
+  DFFARX1_RVT iPID_integrator_reg_1_ ( .D(iPID_n80), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_integrator[1]) );
+  DFFARX1_RVT iPID_integrator_reg_2_ ( .D(iPID_n81), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_integrator[2]) );
+  DFFARX1_RVT iPID_integrator_reg_3_ ( .D(iPID_n82), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_integrator[3]) );
+  DFFARX1_RVT iPID_integrator_reg_4_ ( .D(iPID_n83), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_integrator[4]) );
+  DFFARX1_RVT iPID_integrator_reg_5_ ( .D(iPID_n84), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_integrator[5]) );
+  DFFARX1_RVT iPID_integrator_reg_6_ ( .D(iPID_n85), .CLK(clk), .RSTB(n528), 
+        .Q(n108) );
+  DFFARX1_RVT iPID_integrator_reg_7_ ( .D(iPID_n86), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_I_term[1]) );
+  DFFARX1_RVT iPID_integrator_reg_8_ ( .D(iPID_n87), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_I_term[2]) );
+  DFFARX1_RVT iPID_integrator_reg_9_ ( .D(iPID_n88), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[3]) );
+  DFFARX1_RVT iPID_integrator_reg_10_ ( .D(iPID_n89), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[4]) );
+  DFFARX1_RVT iPID_integrator_reg_11_ ( .D(iPID_n90), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[5]) );
+  DFFARX1_RVT iPID_integrator_reg_12_ ( .D(iPID_n91), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[6]) );
+  DFFARX1_RVT iPID_integrator_reg_13_ ( .D(iPID_n92), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[7]) );
+  DFFARX1_RVT iPID_integrator_reg_14_ ( .D(iPID_n93), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[8]) );
+  DFFARX1_RVT iPID_integrator_reg_15_ ( .D(iPID_n94), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[9]) );
+  DFFARX1_RVT iPID_integrator_reg_16_ ( .D(iPID_n95), .CLK(clk), .RSTB(n527), 
+        .Q(iPID_I_term[10]) );
+  DFFARX1_RVT iPID_integrator_reg_0_ ( .D(iPID_n97), .CLK(clk), .RSTB(n528), 
+        .Q(iPID_integrator[0]) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_1 ( .A0(iPID_long_tmr[1]), .B0(n107), .C1(
+        iPID_add_54_S2_carry[2]), .SO(iPID_N67) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_2 ( .A0(iPID_long_tmr[2]), .B0(
+        iPID_add_54_S2_carry[2]), .C1(iPID_add_54_S2_carry[3]), .SO(iPID_N68)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_3 ( .A0(iPID_long_tmr[3]), .B0(
+        iPID_add_54_S2_carry[3]), .C1(iPID_add_54_S2_carry[4]), .SO(iPID_N69)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_4 ( .A0(iPID_long_tmr[4]), .B0(
+        iPID_add_54_S2_carry[4]), .C1(iPID_add_54_S2_carry[5]), .SO(iPID_N70)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_5 ( .A0(iPID_long_tmr[5]), .B0(
+        iPID_add_54_S2_carry[5]), .C1(iPID_add_54_S2_carry[6]), .SO(iPID_N71)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_6 ( .A0(iPID_long_tmr[6]), .B0(
+        iPID_add_54_S2_carry[6]), .C1(iPID_add_54_S2_carry[7]), .SO(iPID_N72)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_7 ( .A0(iPID_long_tmr[7]), .B0(
+        iPID_add_54_S2_carry[7]), .C1(iPID_add_54_S2_carry[8]), .SO(iPID_N73)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_8 ( .A0(iPID_long_tmr[8]), .B0(
+        iPID_add_54_S2_carry[8]), .C1(iPID_add_54_S2_carry[9]), .SO(iPID_N74)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_9 ( .A0(iPID_long_tmr[9]), .B0(
+        iPID_add_54_S2_carry[9]), .C1(iPID_add_54_S2_carry[10]), .SO(iPID_N75)
+         );
+  HADDX1_RVT iPID_add_54_S2_U1_1_10 ( .A0(iPID_long_tmr[10]), .B0(
+        iPID_add_54_S2_carry[10]), .C1(iPID_add_54_S2_carry[11]), .SO(iPID_N76) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_11 ( .A0(iPID_long_tmr[11]), .B0(
+        iPID_add_54_S2_carry[11]), .C1(iPID_add_54_S2_carry[12]), .SO(iPID_N77) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_12 ( .A0(iPID_long_tmr[12]), .B0(
+        iPID_add_54_S2_carry[12]), .C1(iPID_add_54_S2_carry[13]), .SO(iPID_N78) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_13 ( .A0(iPID_long_tmr[13]), .B0(
+        iPID_add_54_S2_carry[13]), .C1(iPID_add_54_S2_carry[14]), .SO(iPID_N79) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_14 ( .A0(iPID_long_tmr[14]), .B0(
+        iPID_add_54_S2_carry[14]), .C1(iPID_add_54_S2_carry[15]), .SO(iPID_N80) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_15 ( .A0(iPID_long_tmr[15]), .B0(
+        iPID_add_54_S2_carry[15]), .C1(iPID_add_54_S2_carry[16]), .SO(iPID_N81) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_16 ( .A0(iPID_long_tmr[16]), .B0(
+        iPID_add_54_S2_carry[16]), .C1(iPID_add_54_S2_carry[17]), .SO(iPID_N82) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_17 ( .A0(iPID_long_tmr[17]), .B0(
+        iPID_add_54_S2_carry[17]), .C1(iPID_add_54_S2_carry[18]), .SO(iPID_N83) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_18 ( .A0(iPID_long_tmr[18]), .B0(
+        iPID_add_54_S2_carry[18]), .C1(iPID_add_54_S2_carry[19]), .SO(iPID_N84) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_19 ( .A0(ss_tmr[0]), .B0(
+        iPID_add_54_S2_carry[19]), .C1(iPID_add_54_S2_carry[20]), .SO(iPID_N85) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_20 ( .A0(ss_tmr[1]), .B0(
+        iPID_add_54_S2_carry[20]), .C1(iPID_add_54_S2_carry[21]), .SO(iPID_N86) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_21 ( .A0(ss_tmr[2]), .B0(
+        iPID_add_54_S2_carry[21]), .C1(iPID_add_54_S2_carry[22]), .SO(iPID_N87) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_22 ( .A0(ss_tmr[3]), .B0(
+        iPID_add_54_S2_carry[22]), .C1(iPID_add_54_S2_carry[23]), .SO(iPID_N88) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_23 ( .A0(ss_tmr[4]), .B0(
+        iPID_add_54_S2_carry[23]), .C1(iPID_add_54_S2_carry[24]), .SO(iPID_N89) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_24 ( .A0(ss_tmr[5]), .B0(
+        iPID_add_54_S2_carry[24]), .C1(iPID_add_54_S2_carry[25]), .SO(iPID_N90) );
+  HADDX1_RVT iPID_add_54_S2_U1_1_25 ( .A0(ss_tmr[6]), .B0(
+        iPID_add_54_S2_carry[25]), .C1(iPID_add_54_S2_carry[26]), .SO(iPID_N91) );
+  FADDX1_RVT iPID_add_20_U1_3 ( .A(iPID_integrator[3]), .B(n480), .CI(
+        iPID_add_20_carry[3]), .CO(iPID_add_20_carry[4]), .S(
+        iPID_integrator_sum[3]) );
+  FADDX1_RVT iPID_add_20_U1_1 ( .A(iPID_integrator[1]), .B(
+        iPID_ptch_err_sat[1]), .CI(iPID_add_20_carry[1]), .CO(
+        iPID_add_20_carry[2]), .S(iPID_integrator_sum[1]) );
+  FADDX1_RVT iPID_add_20_U1_2 ( .A(iPID_integrator[2]), .B(
+        iPID_ptch_err_sat[2]), .CI(iPID_add_20_carry[2]), .CO(
+        iPID_add_20_carry[3]), .S(iPID_integrator_sum[2]) );
+  FADDX1_RVT iPID_add_20_U1_4 ( .A(iPID_integrator[4]), .B(
+        iPID_ptch_err_sat[4]), .CI(iPID_add_20_carry[4]), .CO(
+        iPID_add_20_carry[5]), .S(iPID_integrator_sum[4]) );
+  FADDX1_RVT iPID_add_20_U1_5 ( .A(iPID_integrator[5]), .B(
+        iPID_ptch_err_sat[5]), .CI(iPID_add_20_carry[5]), .CO(
+        iPID_add_20_carry[6]), .S(iPID_integrator_sum[5]) );
+  FADDX1_RVT iPID_add_20_U1_6 ( .A(n108), .B(iPID_ptch_err_sat[6]), .CI(
+        iPID_add_20_carry[6]), .CO(iPID_add_20_carry[7]), .S(
+        iPID_integrator_sum[6]) );
+  FADDX1_RVT iPID_add_20_U1_7 ( .A(iPID_I_term[1]), .B(iPID_ptch_err_sat[7]), 
+        .CI(iPID_add_20_carry[7]), .CO(iPID_add_20_carry[8]), .S(
+        iPID_integrator_sum[7]) );
+  FADDX1_RVT iPID_add_20_U1_8 ( .A(iPID_I_term[2]), .B(iPID_ptch_err_sat[8]), 
+        .CI(iPID_add_20_carry[8]), .CO(iPID_add_20_carry[9]), .S(
+        iPID_integrator_sum[8]) );
+  FADDX1_RVT iPID_add_20_U1_10 ( .A(iPID_I_term[4]), .B(n519), .CI(
+        iPID_add_20_carry[10]), .CO(iPID_add_20_carry[11]), .S(
+        iPID_integrator_sum[10]) );
+  FADDX1_RVT iPID_add_20_U1_13 ( .A(iPID_I_term[7]), .B(n519), .CI(
+        iPID_add_20_carry[13]), .CO(iPID_add_20_carry[14]), .S(
+        iPID_integrator_sum[13]) );
+  FADDX1_RVT iPID_add_20_U1_16 ( .A(iPID_I_term[10]), .B(n519), .CI(
+        iPID_add_20_carry[16]), .CO(iPID_add_20_carry[17]), .S(
+        iPID_integrator_sum[16]) );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_1 ( .A(iPID_N12), .B(
+        iPID_ptch_err_sat[1]), .CI(
+        iPID_add_0_root_add_0_root_add_25_2_carry[1]), .CO(
+        iPID_add_0_root_add_0_root_add_25_2_carry[2]), .S(iPID_PID_sum[1]) );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_2 ( .A(iPID_N13), .B(
+        iPID_ptch_err_sat[2]), .CI(
+        iPID_add_0_root_add_0_root_add_25_2_carry[2]), .CO(
+        iPID_add_0_root_add_0_root_add_25_2_carry[3]), .S(iPID_PID_sum[2]) );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_4 ( .A(iPID_N15), .B(
+        iPID_P_term[4]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[4]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[5]), .S(iPID_PID_sum[4])
+         );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_5 ( .A(iPID_N16), .B(
+        iPID_P_term[5]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[5]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[6]), .S(iPID_PID_sum[5])
+         );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_6 ( .A(iPID_N17), .B(
+        iPID_P_term[6]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[6]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[7]), .S(iPID_PID_sum[6])
+         );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_7 ( .A(iPID_N18), .B(
+        iPID_P_term[7]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[7]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[8]), .S(iPID_PID_sum[7])
+         );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_8 ( .A(iPID_N19), .B(
+        iPID_P_term[8]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[8]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[9]), .S(iPID_PID_sum[8])
+         );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_9 ( .A(iPID_N20), .B(
+        iPID_P_term[9]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[9]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[10]), .S(iPID_PID_sum[9]) );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_10 ( .A(iPID_N21), .B(
+        iPID_P_term[10]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[10]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[11]), .S(
+        iPID_PID_sum[10]) );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_11 ( .A(iPID_N22), .B(
+        iPID_P_term[11]), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[11]), 
+        .CO(iPID_add_0_root_add_0_root_add_25_2_carry[12]), .S(
+        iPID_PID_sum[11]) );
+  FADDX1_RVT iPID_mult_23_S1_8_0 ( .A(iPID_ptch_err_sat[8]), .B(
+        iPID_mult_23_CARRYB_7__0_), .CI(iPID_ptch_err_sat[5]), .CO(
+        iPID_mult_23_CARRYB_8__0_), .S(iPID_P_term[8]) );
+  FADDX1_RVT iPID_mult_23_S1_6_0 ( .A(iPID_ptch_err_sat[6]), .B(n480), .CI(
+        iPID_mult_23_CARRYB_5__0_), .CO(iPID_mult_23_CARRYB_6__0_), .S(
+        iPID_P_term[6]) );
+  FADDX1_RVT iPID_mult_23_S1_7_0 ( .A(iPID_ptch_err_sat[7]), .B(
+        iPID_mult_23_CARRYB_6__0_), .CI(iPID_ptch_err_sat[4]), .CO(
+        iPID_mult_23_CARRYB_7__0_), .S(iPID_P_term[7]) );
+  XOR3X2_RVT iSegwayMath_sub_36_U2_12 ( .A1(iSegwayMath_soft_start_product[19]), .A2(n464), .A3(iSegwayMath_sub_36_carry[12]), .Y(iSegwayMath_N119) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_1 ( .A(n471), .B(iSegwayMath_mult_25_A1_7_), 
+        .CI(iSegwayMath_sub_36_carry[1]), .CO(iSegwayMath_sub_36_carry[2]), 
+        .S(iSegwayMath_N153) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_2 ( .A(n470), .B(
+        iSegwayMath_soft_start_product[10]), .CI(iSegwayMath_sub_36_carry[2]), 
+        .CO(iSegwayMath_sub_36_carry[3]), .S(iSegwayMath_N154) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_3 ( .A(n469), .B(
+        iSegwayMath_soft_start_product[11]), .CI(iSegwayMath_sub_36_carry[3]), 
+        .CO(iSegwayMath_sub_36_carry[4]), .S(iSegwayMath_rght_torque[3]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_4 ( .A(iSegwayMath_soft_start_product[12]), 
+        .B(n468), .CI(iSegwayMath_sub_36_carry[4]), .CO(
+        iSegwayMath_sub_36_carry[5]), .S(iSegwayMath_rght_torque[4]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_5 ( .A(iSegwayMath_soft_start_product[13]), 
+        .B(n467), .CI(iSegwayMath_sub_36_carry[5]), .CO(
+        iSegwayMath_sub_36_carry[6]), .S(iSegwayMath_rght_torque[5]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_6 ( .A(iSegwayMath_soft_start_product[14]), 
+        .B(n466), .CI(iSegwayMath_sub_36_carry[6]), .CO(
+        iSegwayMath_sub_36_carry[7]), .S(iSegwayMath_rght_torque[6]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_7 ( .A(iSegwayMath_soft_start_product[15]), 
+        .B(n465), .CI(iSegwayMath_sub_36_carry[7]), .CO(
+        iSegwayMath_sub_36_carry[8]), .S(iSegwayMath_rght_torque[7]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_8 ( .A(iSegwayMath_soft_start_product[16]), 
+        .B(n463), .CI(iSegwayMath_sub_36_carry[8]), .CO(
+        iSegwayMath_sub_36_carry[9]), .S(iSegwayMath_rght_torque[8]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_9 ( .A(iSegwayMath_soft_start_product[17]), 
+        .B(n464), .CI(iSegwayMath_sub_36_carry[9]), .CO(
+        iSegwayMath_sub_36_carry[10]), .S(iSegwayMath_rght_torque[9]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_10 ( .A(iSegwayMath_soft_start_product[18]), 
+        .B(n464), .CI(iSegwayMath_sub_36_carry[10]), .CO(
+        iSegwayMath_sub_36_carry[11]), .S(iSegwayMath_rght_torque[10]) );
+  FADDX1_RVT iSegwayMath_sub_36_U2_11 ( .A(iSegwayMath_soft_start_product[19]), 
+        .B(n464), .CI(iSegwayMath_sub_36_carry[11]), .CO(
+        iSegwayMath_sub_36_carry[12]), .S(iSegwayMath_rght_torque[11]) );
+  XOR3X2_RVT iSegwayMath_add_34_U1_12 ( .A1(iSegwayMath_soft_start_product[19]), .A2(n94), .A3(iSegwayMath_add_34_carry[12]), .Y(iSegwayMath_N45) );
+  FADDX1_RVT iSegwayMath_add_34_U1_1 ( .A(iSegwayMath_mult_25_A1_7_), .B(n102), 
+        .CI(iSegwayMath_add_34_carry[1]), .CO(iSegwayMath_add_34_carry[2]), 
+        .S(iSegwayMath_N79) );
+  FADDX1_RVT iSegwayMath_add_34_U1_2 ( .A(iSegwayMath_soft_start_product[10]), 
+        .B(n101), .CI(iSegwayMath_add_34_carry[2]), .CO(
+        iSegwayMath_add_34_carry[3]), .S(iSegwayMath_N80) );
+  FADDX1_RVT iSegwayMath_add_34_U1_3 ( .A(iSegwayMath_soft_start_product[11]), 
+        .B(n100), .CI(iSegwayMath_add_34_carry[3]), .CO(
+        iSegwayMath_add_34_carry[4]), .S(iSegwayMath_lft_torque[3]) );
+  FADDX1_RVT iSegwayMath_add_34_U1_4 ( .A(iSegwayMath_soft_start_product[12]), 
+        .B(n99), .CI(iSegwayMath_add_34_carry[4]), .CO(
+        iSegwayMath_add_34_carry[5]), .S(iSegwayMath_lft_torque[4]) );
+  FADDX1_RVT iSegwayMath_add_34_U1_5 ( .A(iSegwayMath_soft_start_product[13]), 
+        .B(n98), .CI(iSegwayMath_add_34_carry[5]), .CO(
+        iSegwayMath_add_34_carry[6]), .S(iSegwayMath_lft_torque[5]) );
+  FADDX1_RVT iSegwayMath_add_34_U1_6 ( .A(iSegwayMath_soft_start_product[14]), 
+        .B(n97), .CI(iSegwayMath_add_34_carry[6]), .CO(
+        iSegwayMath_add_34_carry[7]), .S(iSegwayMath_lft_torque[6]) );
+  FADDX1_RVT iSegwayMath_add_34_U1_7 ( .A(iSegwayMath_soft_start_product[15]), 
+        .B(n96), .CI(iSegwayMath_add_34_carry[7]), .CO(
+        iSegwayMath_add_34_carry[8]), .S(iSegwayMath_lft_torque[7]) );
+  FADDX1_RVT iSegwayMath_add_34_U1_8 ( .A(iSegwayMath_soft_start_product[16]), 
+        .B(n95), .CI(iSegwayMath_add_34_carry[8]), .CO(
+        iSegwayMath_add_34_carry[9]), .S(iSegwayMath_lft_torque[8]) );
+  FADDX1_RVT iSegwayMath_add_34_U1_9 ( .A(iSegwayMath_soft_start_product[17]), 
+        .B(n94), .CI(iSegwayMath_add_34_carry[9]), .CO(
+        iSegwayMath_add_34_carry[10]), .S(iSegwayMath_lft_torque[9]) );
+  FADDX1_RVT iSegwayMath_add_34_U1_11 ( .A(iSegwayMath_soft_start_product[19]), 
+        .B(n94), .CI(iSegwayMath_add_34_carry[11]), .CO(
+        iSegwayMath_add_34_carry[12]), .S(iSegwayMath_lft_torque[11]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_2_0 ( .A(iSegwayMath_steer_offset[2]), .B(
+        iSegwayMath_mult_31_CARRYB_1__0_), .CI(iSegwayMath_steer_offset[1]), 
+        .CO(iSegwayMath_mult_31_CARRYB_2__0_) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_3_0 ( .A(iSegwayMath_steer_offset[3]), .B(
+        iSegwayMath_mult_31_CARRYB_2__0_), .CI(iSegwayMath_steer_offset[2]), 
+        .CO(iSegwayMath_mult_31_CARRYB_3__0_) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_4_0 ( .A(iSegwayMath_steer_offset[4]), .B(
+        iSegwayMath_mult_31_CARRYB_3__0_), .CI(iSegwayMath_steer_offset[3]), 
+        .CO(iSegwayMath_mult_31_CARRYB_4__0_), .S(iSegwayMath_steer_product[4]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_5_0 ( .A(iSegwayMath_steer_offset[5]), .B(
+        iSegwayMath_mult_31_CARRYB_4__0_), .CI(iSegwayMath_steer_offset[4]), 
+        .CO(iSegwayMath_mult_31_CARRYB_5__0_), .S(iSegwayMath_steer_product[5]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_6_0 ( .A(iSegwayMath_steer_offset[6]), .B(
+        iSegwayMath_mult_31_CARRYB_5__0_), .CI(iSegwayMath_steer_offset[5]), 
+        .CO(iSegwayMath_mult_31_CARRYB_6__0_), .S(iSegwayMath_steer_product[6]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_7_0 ( .A(iSegwayMath_steer_offset[7]), .B(
+        iSegwayMath_mult_31_CARRYB_6__0_), .CI(iSegwayMath_steer_offset[6]), 
+        .CO(iSegwayMath_mult_31_CARRYB_7__0_), .S(iSegwayMath_steer_product[7]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_8_0 ( .A(iSegwayMath_steer_offset[8]), .B(
+        iSegwayMath_mult_31_CARRYB_7__0_), .CI(iSegwayMath_steer_offset[7]), 
+        .CO(iSegwayMath_mult_31_CARRYB_8__0_), .S(iSegwayMath_steer_product[8]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_9_0 ( .A(iSegwayMath_steer_offset[9]), .B(
+        iSegwayMath_mult_31_CARRYB_8__0_), .CI(iSegwayMath_steer_offset[8]), 
+        .CO(iSegwayMath_mult_31_CARRYB_9__0_), .S(iSegwayMath_steer_product[9]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_10_0 ( .A(iSegwayMath_steer_offset[10]), 
+        .B(iSegwayMath_mult_31_CARRYB_9__0_), .CI(iSegwayMath_steer_offset[9]), 
+        .CO(iSegwayMath_mult_31_CARRYB_10__0_), .S(
+        iSegwayMath_steer_product[10]) );
+  FADDX1_RVT iSegwayMath_mult_31_S1_11_0 ( .A(iSegwayMath_steer_offset[11]), 
+        .B(iSegwayMath_mult_31_CARRYB_10__0_), .CI(
+        iSegwayMath_steer_offset[10]), .CO(iSegwayMath_mult_31_CARRYB_11__0_), 
+        .S(iSegwayMath_steer_product[11]) );
+  FADDX1_RVT iSegwayMath_mult_25_S3_2_10 ( .A(iSegwayMath_mult_25_ab_2__10_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__10_), .CI(
+        iSegwayMath_mult_25_ab_1__11_), .CO(iSegwayMath_mult_25_CARRYB_2__10_), 
+        .S(iSegwayMath_mult_25_SUMB_2__10_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_2_9 ( .A(iSegwayMath_mult_25_ab_2__9_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__9_), .CI(
+        iSegwayMath_mult_25_SUMB_1__10_), .CO(iSegwayMath_mult_25_CARRYB_2__9_), .S(iSegwayMath_mult_25_SUMB_2__9_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_2_6 ( .A(iSegwayMath_mult_25_ab_2__6_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__6_), .CI(
+        iSegwayMath_mult_25_SUMB_1__7_), .CO(iSegwayMath_mult_25_CARRYB_2__6_), 
+        .S(iSegwayMath_mult_25_SUMB_2__6_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_2_5 ( .A(iSegwayMath_mult_25_ab_2__5_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__5_), .CI(
+        iSegwayMath_mult_25_SUMB_1__6_), .CO(iSegwayMath_mult_25_CARRYB_2__5_), 
+        .S(iSegwayMath_mult_25_SUMB_2__5_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_2_4 ( .A(iSegwayMath_mult_25_ab_2__4_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__4_), .CI(
+        iSegwayMath_mult_25_SUMB_1__5_), .CO(iSegwayMath_mult_25_CARRYB_2__4_), 
+        .S(iSegwayMath_mult_25_SUMB_2__4_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_2_3 ( .A(iSegwayMath_mult_25_ab_2__3_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__3_), .CI(
+        iSegwayMath_mult_25_SUMB_1__4_), .CO(iSegwayMath_mult_25_CARRYB_2__3_), 
+        .S(iSegwayMath_mult_25_SUMB_2__3_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_2_2 ( .A(iSegwayMath_mult_25_ab_2__2_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__2_), .CI(
+        iSegwayMath_mult_25_SUMB_1__3_), .CO(iSegwayMath_mult_25_CARRYB_2__2_), 
+        .S(iSegwayMath_mult_25_SUMB_2__2_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_2_1 ( .A(iSegwayMath_mult_25_ab_2__1_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__1_), .CI(
+        iSegwayMath_mult_25_SUMB_1__2_), .CO(iSegwayMath_mult_25_CARRYB_2__1_), 
+        .S(iSegwayMath_mult_25_SUMB_2__1_) );
+  FADDX1_RVT iSegwayMath_mult_25_S1_2_0 ( .A(iSegwayMath_mult_25_ab_2__0_), 
+        .B(iSegwayMath_mult_25_CARRYB_1__0_), .CI(
+        iSegwayMath_mult_25_SUMB_1__1_), .CO(iSegwayMath_mult_25_CARRYB_2__0_)
+         );
+  FADDX1_RVT iSegwayMath_mult_25_S3_3_10 ( .A(iSegwayMath_mult_25_ab_3__10_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__10_), .CI(
+        iSegwayMath_mult_25_ab_2__11_), .CO(iSegwayMath_mult_25_CARRYB_3__10_), 
+        .S(iSegwayMath_mult_25_SUMB_3__10_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_9 ( .A(iSegwayMath_mult_25_ab_3__9_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__9_), .CI(
+        iSegwayMath_mult_25_SUMB_2__10_), .CO(iSegwayMath_mult_25_CARRYB_3__9_), .S(iSegwayMath_mult_25_SUMB_3__9_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_8 ( .A(iSegwayMath_mult_25_ab_3__8_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__8_), .CI(
+        iSegwayMath_mult_25_SUMB_2__9_), .CO(iSegwayMath_mult_25_CARRYB_3__8_), 
+        .S(iSegwayMath_mult_25_SUMB_3__8_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_7 ( .A(iSegwayMath_mult_25_ab_3__7_), 
+        .B(iSegwayMath_mult_25_SUMB_2__8_), .CI(
+        iSegwayMath_mult_25_CARRYB_2__7_), .CO(
+        iSegwayMath_mult_25_CARRYB_3__7_), .S(iSegwayMath_mult_25_SUMB_3__7_)
+         );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_6 ( .A(iSegwayMath_mult_25_ab_3__6_), 
+        .B(iSegwayMath_mult_25_SUMB_2__7_), .CI(
+        iSegwayMath_mult_25_CARRYB_2__6_), .CO(
+        iSegwayMath_mult_25_CARRYB_3__6_), .S(iSegwayMath_mult_25_SUMB_3__6_)
+         );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_5 ( .A(iSegwayMath_mult_25_ab_3__5_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__5_), .CI(
+        iSegwayMath_mult_25_SUMB_2__6_), .CO(iSegwayMath_mult_25_CARRYB_3__5_), 
+        .S(iSegwayMath_mult_25_SUMB_3__5_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_4 ( .A(iSegwayMath_mult_25_ab_3__4_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__4_), .CI(
+        iSegwayMath_mult_25_SUMB_2__5_), .CO(iSegwayMath_mult_25_CARRYB_3__4_), 
+        .S(iSegwayMath_mult_25_SUMB_3__4_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_3 ( .A(iSegwayMath_mult_25_ab_3__3_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__3_), .CI(
+        iSegwayMath_mult_25_SUMB_2__4_), .CO(iSegwayMath_mult_25_CARRYB_3__3_), 
+        .S(iSegwayMath_mult_25_SUMB_3__3_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_2 ( .A(iSegwayMath_mult_25_ab_3__2_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__2_), .CI(
+        iSegwayMath_mult_25_SUMB_2__3_), .CO(iSegwayMath_mult_25_CARRYB_3__2_), 
+        .S(iSegwayMath_mult_25_SUMB_3__2_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_3_1 ( .A(iSegwayMath_mult_25_ab_3__1_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__1_), .CI(
+        iSegwayMath_mult_25_SUMB_2__2_), .CO(iSegwayMath_mult_25_CARRYB_3__1_), 
+        .S(iSegwayMath_mult_25_SUMB_3__1_) );
+  FADDX1_RVT iSegwayMath_mult_25_S1_3_0 ( .A(iSegwayMath_mult_25_ab_3__0_), 
+        .B(iSegwayMath_mult_25_CARRYB_2__0_), .CI(
+        iSegwayMath_mult_25_SUMB_2__1_), .CO(iSegwayMath_mult_25_CARRYB_3__0_)
+         );
+  FADDX1_RVT iSegwayMath_mult_25_S3_4_10 ( .A(iSegwayMath_mult_25_ab_4__10_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__10_), .CI(
+        iSegwayMath_mult_25_ab_3__11_), .CO(iSegwayMath_mult_25_CARRYB_4__10_), 
+        .S(iSegwayMath_mult_25_SUMB_4__10_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_9 ( .A(iSegwayMath_mult_25_ab_4__9_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__9_), .CI(
+        iSegwayMath_mult_25_SUMB_3__10_), .CO(iSegwayMath_mult_25_CARRYB_4__9_), .S(iSegwayMath_mult_25_SUMB_4__9_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_8 ( .A(iSegwayMath_mult_25_ab_4__8_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__8_), .CI(
+        iSegwayMath_mult_25_SUMB_3__9_), .CO(iSegwayMath_mult_25_CARRYB_4__8_), 
+        .S(iSegwayMath_mult_25_SUMB_4__8_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_6 ( .A(iSegwayMath_mult_25_ab_4__6_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__6_), .CI(
+        iSegwayMath_mult_25_SUMB_3__7_), .CO(iSegwayMath_mult_25_CARRYB_4__6_), 
+        .S(iSegwayMath_mult_25_SUMB_4__6_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_5 ( .A(iSegwayMath_mult_25_ab_4__5_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__5_), .CI(
+        iSegwayMath_mult_25_SUMB_3__6_), .CO(iSegwayMath_mult_25_CARRYB_4__5_), 
+        .S(iSegwayMath_mult_25_SUMB_4__5_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_4 ( .A(iSegwayMath_mult_25_ab_4__4_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__4_), .CI(
+        iSegwayMath_mult_25_SUMB_3__5_), .CO(iSegwayMath_mult_25_CARRYB_4__4_), 
+        .S(iSegwayMath_mult_25_SUMB_4__4_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_3 ( .A(iSegwayMath_mult_25_ab_4__3_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__3_), .CI(
+        iSegwayMath_mult_25_SUMB_3__4_), .CO(iSegwayMath_mult_25_CARRYB_4__3_), 
+        .S(iSegwayMath_mult_25_SUMB_4__3_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_2 ( .A(iSegwayMath_mult_25_ab_4__2_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__2_), .CI(
+        iSegwayMath_mult_25_SUMB_3__3_), .CO(iSegwayMath_mult_25_CARRYB_4__2_), 
+        .S(iSegwayMath_mult_25_SUMB_4__2_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_4_1 ( .A(iSegwayMath_mult_25_ab_4__1_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__1_), .CI(
+        iSegwayMath_mult_25_SUMB_3__2_), .CO(iSegwayMath_mult_25_CARRYB_4__1_), 
+        .S(iSegwayMath_mult_25_SUMB_4__1_) );
+  FADDX1_RVT iSegwayMath_mult_25_S1_4_0 ( .A(iSegwayMath_mult_25_ab_4__0_), 
+        .B(iSegwayMath_mult_25_CARRYB_3__0_), .CI(
+        iSegwayMath_mult_25_SUMB_3__1_), .CO(iSegwayMath_mult_25_CARRYB_4__0_)
+         );
+  FADDX1_RVT iSegwayMath_mult_25_S3_5_10 ( .A(iSegwayMath_mult_25_ab_5__10_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__10_), .CI(
+        iSegwayMath_mult_25_ab_4__11_), .CO(iSegwayMath_mult_25_CARRYB_5__10_), 
+        .S(iSegwayMath_mult_25_SUMB_5__10_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_9 ( .A(iSegwayMath_mult_25_ab_5__9_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__9_), .CI(
+        iSegwayMath_mult_25_SUMB_4__10_), .CO(iSegwayMath_mult_25_CARRYB_5__9_), .S(iSegwayMath_mult_25_SUMB_5__9_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_8 ( .A(iSegwayMath_mult_25_ab_5__8_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__8_), .CI(
+        iSegwayMath_mult_25_SUMB_4__9_), .CO(iSegwayMath_mult_25_CARRYB_5__8_), 
+        .S(iSegwayMath_mult_25_SUMB_5__8_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_7 ( .A(iSegwayMath_mult_25_ab_5__7_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__7_), .CI(
+        iSegwayMath_mult_25_SUMB_4__8_), .CO(iSegwayMath_mult_25_CARRYB_5__7_), 
+        .S(iSegwayMath_mult_25_SUMB_5__7_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_5 ( .A(iSegwayMath_mult_25_ab_5__5_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__5_), .CI(
+        iSegwayMath_mult_25_SUMB_4__6_), .CO(iSegwayMath_mult_25_CARRYB_5__5_), 
+        .S(iSegwayMath_mult_25_SUMB_5__5_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_4 ( .A(iSegwayMath_mult_25_ab_5__4_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__4_), .CI(
+        iSegwayMath_mult_25_SUMB_4__5_), .CO(iSegwayMath_mult_25_CARRYB_5__4_), 
+        .S(iSegwayMath_mult_25_SUMB_5__4_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_3 ( .A(iSegwayMath_mult_25_ab_5__3_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__3_), .CI(
+        iSegwayMath_mult_25_SUMB_4__4_), .CO(iSegwayMath_mult_25_CARRYB_5__3_), 
+        .S(iSegwayMath_mult_25_SUMB_5__3_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_2 ( .A(iSegwayMath_mult_25_ab_5__2_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__2_), .CI(
+        iSegwayMath_mult_25_SUMB_4__3_), .CO(iSegwayMath_mult_25_CARRYB_5__2_), 
+        .S(iSegwayMath_mult_25_SUMB_5__2_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_5_1 ( .A(iSegwayMath_mult_25_ab_5__1_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__1_), .CI(
+        iSegwayMath_mult_25_SUMB_4__2_), .CO(iSegwayMath_mult_25_CARRYB_5__1_), 
+        .S(iSegwayMath_mult_25_SUMB_5__1_) );
+  FADDX1_RVT iSegwayMath_mult_25_S1_5_0 ( .A(iSegwayMath_mult_25_ab_5__0_), 
+        .B(iSegwayMath_mult_25_CARRYB_4__0_), .CI(
+        iSegwayMath_mult_25_SUMB_4__1_), .CO(iSegwayMath_mult_25_CARRYB_5__0_)
+         );
+  FADDX1_RVT iSegwayMath_mult_25_S3_6_10 ( .A(iSegwayMath_mult_25_ab_6__10_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__10_), .CI(
+        iSegwayMath_mult_25_ab_5__11_), .CO(iSegwayMath_mult_25_CARRYB_6__10_), 
+        .S(iSegwayMath_mult_25_SUMB_6__10_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_9 ( .A(iSegwayMath_mult_25_ab_6__9_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__9_), .CI(
+        iSegwayMath_mult_25_SUMB_5__10_), .CO(iSegwayMath_mult_25_CARRYB_6__9_), .S(iSegwayMath_mult_25_SUMB_6__9_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_8 ( .A(iSegwayMath_mult_25_ab_6__8_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__8_), .CI(
+        iSegwayMath_mult_25_SUMB_5__9_), .CO(iSegwayMath_mult_25_CARRYB_6__8_), 
+        .S(iSegwayMath_mult_25_SUMB_6__8_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_7 ( .A(iSegwayMath_mult_25_ab_6__7_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__7_), .CI(
+        iSegwayMath_mult_25_SUMB_5__8_), .CO(iSegwayMath_mult_25_CARRYB_6__7_), 
+        .S(iSegwayMath_mult_25_SUMB_6__7_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_6 ( .A(iSegwayMath_mult_25_ab_6__6_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__6_), .CI(
+        iSegwayMath_mult_25_SUMB_5__7_), .CO(iSegwayMath_mult_25_CARRYB_6__6_), 
+        .S(iSegwayMath_mult_25_SUMB_6__6_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_4 ( .A(iSegwayMath_mult_25_ab_6__4_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__4_), .CI(
+        iSegwayMath_mult_25_SUMB_5__5_), .CO(iSegwayMath_mult_25_CARRYB_6__4_), 
+        .S(iSegwayMath_mult_25_SUMB_6__4_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_2 ( .A(iSegwayMath_mult_25_ab_6__2_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__2_), .CI(
+        iSegwayMath_mult_25_SUMB_5__3_), .CO(iSegwayMath_mult_25_CARRYB_6__2_), 
+        .S(iSegwayMath_mult_25_SUMB_6__2_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_1 ( .A(iSegwayMath_mult_25_ab_6__1_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__1_), .CI(
+        iSegwayMath_mult_25_SUMB_5__2_), .CO(iSegwayMath_mult_25_CARRYB_6__1_), 
+        .S(iSegwayMath_mult_25_SUMB_6__1_) );
+  FADDX1_RVT iSegwayMath_mult_25_S1_6_0 ( .A(iSegwayMath_mult_25_ab_6__0_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__0_), .CI(
+        iSegwayMath_mult_25_SUMB_5__1_), .CO(iSegwayMath_mult_25_CARRYB_6__0_)
+         );
+  FADDX1_RVT iSegwayMath_mult_25_S3_7_10 ( .A(iSegwayMath_mult_25_ab_7__10_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__10_), .CI(
+        iSegwayMath_mult_25_ab_6__11_), .CO(iSegwayMath_mult_25_CARRYB_7__10_), 
+        .S(iSegwayMath_mult_25_SUMB_7__10_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_9 ( .A(iSegwayMath_mult_25_ab_7__9_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__9_), .CI(
+        iSegwayMath_mult_25_SUMB_6__10_), .CO(iSegwayMath_mult_25_CARRYB_7__9_), .S(iSegwayMath_mult_25_SUMB_7__9_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_8 ( .A(iSegwayMath_mult_25_ab_7__8_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__8_), .CI(
+        iSegwayMath_mult_25_SUMB_6__9_), .CO(iSegwayMath_mult_25_CARRYB_7__8_), 
+        .S(iSegwayMath_mult_25_SUMB_7__8_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_7 ( .A(iSegwayMath_mult_25_ab_7__7_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__7_), .CI(
+        iSegwayMath_mult_25_SUMB_6__8_), .CO(iSegwayMath_mult_25_CARRYB_7__7_), 
+        .S(iSegwayMath_mult_25_SUMB_7__7_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_6 ( .A(iSegwayMath_mult_25_ab_7__6_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__6_), .CI(
+        iSegwayMath_mult_25_SUMB_6__7_), .CO(iSegwayMath_mult_25_CARRYB_7__6_), 
+        .S(iSegwayMath_mult_25_SUMB_7__6_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_5 ( .A(iSegwayMath_mult_25_ab_7__5_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__5_), .CI(
+        iSegwayMath_mult_25_SUMB_6__6_), .CO(iSegwayMath_mult_25_CARRYB_7__5_), 
+        .S(iSegwayMath_mult_25_SUMB_7__5_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_4 ( .A(iSegwayMath_mult_25_ab_7__4_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__4_), .CI(
+        iSegwayMath_mult_25_SUMB_6__5_), .CO(iSegwayMath_mult_25_CARRYB_7__4_), 
+        .S(iSegwayMath_mult_25_SUMB_7__4_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_2 ( .A(iSegwayMath_mult_25_ab_7__2_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__2_), .CI(
+        iSegwayMath_mult_25_SUMB_6__3_), .CO(iSegwayMath_mult_25_CARRYB_7__2_), 
+        .S(iSegwayMath_mult_25_SUMB_7__2_) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_7_1 ( .A(iSegwayMath_mult_25_ab_7__1_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__1_), .CI(
+        iSegwayMath_mult_25_SUMB_6__2_), .CO(iSegwayMath_mult_25_CARRYB_7__1_), 
+        .S(iSegwayMath_mult_25_SUMB_7__1_) );
+  FADDX1_RVT iSegwayMath_mult_25_S1_7_0 ( .A(iSegwayMath_mult_25_ab_7__0_), 
+        .B(iSegwayMath_mult_25_CARRYB_6__0_), .CI(
+        iSegwayMath_mult_25_SUMB_6__1_), .CO(iSegwayMath_mult_25_CARRYB_7__0_)
+         );
+  NOR4X1_RVT U1 ( .A1(rght_spd[0]), .A2(rght_spd[1]), .A3(rght_spd[2]), .A4(
+        rght_spd[3]), .Y(n114) );
+  NOR4X1_RVT U2 ( .A1(lft_spd[0]), .A2(lft_spd[1]), .A3(lft_spd[2]), .A4(
+        lft_spd[3]), .Y(n118) );
+  XOR2X2_RVT U17 ( .A1(n53), .A2(n261), .Y(n260) );
+  XOR2X2_RVT U52 ( .A1(n346), .A2(n341), .Y(iSegwayMath_soft_start_product[12]) );
+  XOR2X2_RVT U55 ( .A1(iSegwayMath_mult_25_CARRYB_7__4_), .A2(
+        iSegwayMath_mult_25_SUMB_7__5_), .Y(n344) );
+  XOR2X2_RVT U56 ( .A1(n347), .A2(n354), .Y(iSegwayMath_soft_start_product[11]) );
+  XOR2X2_RVT U59 ( .A1(iSegwayMath_mult_25_CARRYB_7__2_), .A2(n356), .Y(
+        iSegwayMath_mult_25_SUMB_8__2_) );
+  XOR3X2_RVT U60 ( .A1(iSegwayMath_mult_25_SUMB_6__4_), .A2(
+        iSegwayMath_mult_25_CARRYB_6__3_), .A3(n373), .Y(n356) );
+  XNOR3X2_RVT U62 ( .A1(n376), .A2(n375), .A3(n483), .Y(
+        iSegwayMath_mult_25_SUMB_2__8_) );
+  XOR2X2_RVT U80 ( .A1(n358), .A2(n359), .Y(iSegwayMath_mult_25_A1_7_) );
+  XOR2X2_RVT U81 ( .A1(iSegwayMath_mult_25_CARRYB_7__1_), .A2(
+        iSegwayMath_mult_25_SUMB_7__2_), .Y(n359) );
+  XOR2X2_RVT U89 ( .A1(n443), .A2(n87), .Y(n445) );
+  NAND2X0_RVT U206 ( .A1(n109), .A2(n110), .Y(too_fast) );
+  NAND4X0_RVT U207 ( .A1(n111), .A2(rght_spd[10]), .A3(rght_spd[9]), .A4(n8), 
+        .Y(n110) );
+  NAND4X0_RVT U208 ( .A1(n4), .A2(n112), .A3(n113), .A4(n114), .Y(n111) );
+  NOR3X0_RVT U209 ( .A1(rght_spd[7]), .A2(rght_spd[8]), .A3(rght_spd[6]), .Y(
+        n113) );
+  NAND4X0_RVT U210 ( .A1(n115), .A2(lft_spd[10]), .A3(lft_spd[9]), .A4(n35), 
+        .Y(n109) );
+  NAND4X0_RVT U211 ( .A1(n117), .A2(n116), .A3(n31), .A4(n118), .Y(n115) );
+  NOR3X0_RVT U212 ( .A1(lft_spd[7]), .A2(lft_spd[8]), .A3(lft_spd[6]), .Y(n117) );
+  NAND4X0_RVT U213 ( .A1(n119), .A2(n120), .A3(n121), .A4(n122), .Y(
+        rght_spd[9]) );
+  OA22X1_RVT U214 ( .A1(n22), .A2(n123), .A3(n124), .A4(n125), .Y(n122) );
+  NAND2X0_RVT U215 ( .A1(iSegwayMath_rght_torque[9]), .A2(n126), .Y(n121) );
+  AO22X1_RVT U216 ( .A1(n5), .A2(n127), .A3(n6), .A4(n128), .Y(n126) );
+  NAND3X0_RVT U217 ( .A1(n21), .A2(n18), .A3(n6), .Y(n119) );
+  NAND4X0_RVT U218 ( .A1(n129), .A2(n120), .A3(n130), .A4(n131), .Y(
+        rght_spd[8]) );
+  OA22X1_RVT U219 ( .A1(n24), .A2(n123), .A3(n127), .A4(n125), .Y(n131) );
+  NAND2X0_RVT U220 ( .A1(iSegwayMath_rght_torque[8]), .A2(n132), .Y(n130) );
+  OAI22X1_RVT U221 ( .A1(n133), .A2(n125), .A3(n134), .A4(n135), .Y(n132) );
+  NAND3X0_RVT U222 ( .A1(n134), .A2(n20), .A3(n6), .Y(n129) );
+  AO221X1_RVT U223 ( .A1(n9), .A2(iSegwayMath_rght_torque[5]), .A3(n23), .A4(
+        n6), .A5(n136), .Y(rght_spd[7]) );
+  OA22X1_RVT U224 ( .A1(n135), .A2(n139), .A3(n125), .A4(n140), .Y(n138) );
+  NAND2X0_RVT U225 ( .A1(iSegwayMath_rght_torque[6]), .A2(n141), .Y(n139) );
+  NAND2X0_RVT U226 ( .A1(n140), .A2(n22), .Y(n137) );
+  NAND4X0_RVT U227 ( .A1(n142), .A2(n120), .A3(n143), .A4(n144), .Y(
+        rght_spd[6]) );
+  OA22X1_RVT U228 ( .A1(n27), .A2(n123), .A3(n125), .A4(n140), .Y(n144) );
+  NAND2X0_RVT U229 ( .A1(iSegwayMath_rght_torque[6]), .A2(n145), .Y(n143) );
+  OAI22X1_RVT U230 ( .A1(n146), .A2(n125), .A3(n141), .A4(n135), .Y(n145) );
+  NAND3X0_RVT U231 ( .A1(n141), .A2(n24), .A3(n6), .Y(n142) );
+  OA221X1_RVT U232 ( .A1(n123), .A2(n28), .A3(n141), .A4(n135), .A5(n147), .Y(
+        n112) );
+  OA221X1_RVT U233 ( .A1(n125), .A2(n148), .A3(n149), .A4(n25), .A5(n120), .Y(
+        n147) );
+  OA22X1_RVT U234 ( .A1(n135), .A2(n150), .A3(n125), .A4(n151), .Y(n149) );
+  NAND2X0_RVT U235 ( .A1(iSegwayMath_rght_torque[4]), .A2(
+        iSegwayMath_rght_torque[3]), .Y(n150) );
+  NAND2X0_RVT U236 ( .A1(n151), .A2(n25), .Y(n148) );
+  AO221X1_RVT U237 ( .A1(n6), .A2(n152), .A3(n26), .A4(n5), .A5(n153), .Y(
+        rght_spd[4]) );
+  AO21X1_RVT U238 ( .A1(n9), .A2(iSegwayMath_N154), .A3(n7), .Y(n153) );
+  AO221X1_RVT U239 ( .A1(n9), .A2(iSegwayMath_N153), .A3(n154), .A4(n28), .A5(
+        n7), .Y(rght_spd[3]) );
+  AO221X1_RVT U240 ( .A1(n9), .A2(n57), .A3(iSegwayMath_N154), .A4(n154), .A5(
+        n7), .Y(rght_spd[2]) );
+  AO21X1_RVT U241 ( .A1(iSegwayMath_N153), .A2(n154), .A3(n7), .Y(rght_spd[1])
+         );
+  AO221X1_RVT U242 ( .A1(iSegwayMath_rght_torque[10]), .A2(n155), .A3(n9), 
+        .A4(iSegwayMath_rght_torque[8]), .A5(n156), .Y(rght_spd[10]) );
+  AO21X1_RVT U243 ( .A1(n6), .A2(n157), .A3(n7), .Y(n156) );
+  AO21X1_RVT U244 ( .A1(n5), .A2(n124), .A3(n6), .Y(n155) );
+  AO21X1_RVT U245 ( .A1(n154), .A2(n57), .A3(n7), .Y(rght_spd[0]) );
+  NAND2X0_RVT U246 ( .A1(n158), .A2(n8), .Y(n120) );
+  NAND2X0_RVT U247 ( .A1(n125), .A2(n135), .Y(n154) );
+  NAND2X0_RVT U248 ( .A1(n159), .A2(n160), .Y(n135) );
+  OR2X1_RVT U250 ( .A1(n158), .A2(n8), .Y(n160) );
+  AO222X1_RVT U251 ( .A1(n162), .A2(n159), .A3(n9), .A4(
+        iSegwayMath_rght_torque[10]), .A5(n161), .A6(n163), .Y(rght_spd[11])
+         );
+  NAND2X0_RVT U252 ( .A1(n14), .A2(n13), .Y(n163) );
+  AND2X1_RVT U254 ( .A1(n15), .A2(iSegwayMath_rght_torque[11]), .Y(n162) );
+  AO22X1_RVT U255 ( .A1(iSegwayMath_rght_torque[11]), .A2(n165), .A3(n166), 
+        .A4(n13), .Y(n158) );
+  AO22X1_RVT U256 ( .A1(n159), .A2(n15), .A3(n161), .A4(n14), .Y(n166) );
+  AO22X1_RVT U257 ( .A1(n159), .A2(n168), .A3(n161), .A4(n167), .Y(n165) );
+  OR2X1_RVT U258 ( .A1(n124), .A2(iSegwayMath_rght_torque[10]), .Y(n167) );
+  OR2X1_RVT U259 ( .A1(n127), .A2(iSegwayMath_rght_torque[9]), .Y(n124) );
+  NAND2X0_RVT U260 ( .A1(n20), .A2(n133), .Y(n127) );
+  NAND2X0_RVT U261 ( .A1(iSegwayMath_rght_torque[7]), .A2(n140), .Y(n133) );
+  NAND2X0_RVT U262 ( .A1(n24), .A2(n146), .Y(n140) );
+  NAND2X0_RVT U263 ( .A1(iSegwayMath_rght_torque[5]), .A2(n151), .Y(n146) );
+  NAND2X0_RVT U264 ( .A1(n27), .A2(n28), .Y(n151) );
+  NAND2X0_RVT U265 ( .A1(n157), .A2(iSegwayMath_rght_torque[10]), .Y(n168) );
+  AND2X1_RVT U266 ( .A1(n21), .A2(iSegwayMath_rght_torque[9]), .Y(n157) );
+  NAND2X0_RVT U267 ( .A1(iSegwayMath_rght_torque[8]), .A2(n134), .Y(n128) );
+  AO21X1_RVT U268 ( .A1(iSegwayMath_rght_torque[6]), .A2(n141), .A3(
+        iSegwayMath_rght_torque[7]), .Y(n134) );
+  AO21X1_RVT U269 ( .A1(iSegwayMath_rght_torque[4]), .A2(
+        iSegwayMath_rght_torque[3]), .A3(iSegwayMath_rght_torque[5]), .Y(n141)
+         );
+  AND3X1_RVT U270 ( .A1(n164), .A2(n12), .A3(pwr_up), .Y(n159) );
+  AND3X1_RVT U271 ( .A1(iSegwayMath_N119), .A2(n164), .A3(pwr_up), .Y(n161) );
+  NAND4X0_RVT U272 ( .A1(n169), .A2(n170), .A3(n171), .A4(n172), .Y(n164) );
+  AND4X1_RVT U273 ( .A1(n173), .A2(n174), .A3(n175), .A4(n176), .Y(n172) );
+  AO221X1_RVT U274 ( .A1(n177), .A2(iSegwayMath_rght_torque[9]), .A3(n12), 
+        .A4(n18), .A5(n19), .Y(n176) );
+  AND2X1_RVT U275 ( .A1(iSegwayMath_N119), .A2(n178), .Y(n177) );
+  NAND2X0_RVT U276 ( .A1(iSegwayMath_N119), .A2(n178), .Y(n179) );
+  OA22X1_RVT U277 ( .A1(n180), .A2(n181), .A3(n182), .A4(n13), .Y(n171) );
+  AND2X1_RVT U278 ( .A1(iSegwayMath_N119), .A2(n183), .Y(n182) );
+  OA21X1_RVT U279 ( .A1(n184), .A2(n185), .A3(n186), .Y(n180) );
+  NAND2X0_RVT U280 ( .A1(iSegwayMath_N119), .A2(n188), .Y(n187) );
+  OA222X1_RVT U281 ( .A1(iSegwayMath_N154), .A2(n30), .A3(iSegwayMath_N153), 
+        .A4(n189), .A5(n11), .A6(n29), .Y(n184) );
+  NAND2X0_RVT U282 ( .A1(iSegwayMath_N119), .A2(n57), .Y(n189) );
+  NAND3X0_RVT U283 ( .A1(n183), .A2(n13), .A3(iSegwayMath_N119), .Y(n170) );
+  AO221X1_RVT U284 ( .A1(n190), .A2(iSegwayMath_rght_torque[10]), .A3(n12), 
+        .A4(n17), .A5(n16), .Y(n169) );
+  NAND2X0_RVT U285 ( .A1(n19), .A2(n17), .Y(n183) );
+  AND2X1_RVT U286 ( .A1(iSegwayMath_N119), .A2(n191), .Y(n190) );
+  OR2X1_RVT U287 ( .A1(n178), .A2(iSegwayMath_rght_torque[9]), .Y(n191) );
+  OR2X1_RVT U288 ( .A1(n188), .A2(iSegwayMath_rght_torque[5]), .Y(n178) );
+  NAND2X0_RVT U289 ( .A1(n192), .A2(n28), .Y(n188) );
+  NAND4X0_RVT U290 ( .A1(n193), .A2(n194), .A3(n195), .A4(n196), .Y(lft_spd[9]) );
+  OA22X1_RVT U291 ( .A1(n48), .A2(n197), .A3(n198), .A4(n199), .Y(n196) );
+  NAND2X0_RVT U292 ( .A1(iSegwayMath_lft_torque[9]), .A2(n200), .Y(n195) );
+  AO22X1_RVT U293 ( .A1(n32), .A2(n201), .A3(n33), .A4(n202), .Y(n200) );
+  NAND3X0_RVT U294 ( .A1(n46), .A2(n44), .A3(n33), .Y(n193) );
+  NAND4X0_RVT U295 ( .A1(n203), .A2(n194), .A3(n204), .A4(n205), .Y(lft_spd[8]) );
+  OA22X1_RVT U296 ( .A1(n50), .A2(n197), .A3(n201), .A4(n199), .Y(n205) );
+  NAND2X0_RVT U297 ( .A1(iSegwayMath_lft_torque[8]), .A2(n206), .Y(n204) );
+  OAI22X1_RVT U298 ( .A1(n207), .A2(n199), .A3(n208), .A4(n474), .Y(n206) );
+  NAND3X0_RVT U299 ( .A1(n208), .A2(n45), .A3(n33), .Y(n203) );
+  AO221X1_RVT U300 ( .A1(n37), .A2(iSegwayMath_lft_torque[5]), .A3(n49), .A4(
+        n33), .A5(n210), .Y(lft_spd[7]) );
+  OA22X1_RVT U301 ( .A1(n209), .A2(n213), .A3(n199), .A4(n214), .Y(n212) );
+  NAND2X0_RVT U302 ( .A1(iSegwayMath_lft_torque[6]), .A2(n215), .Y(n213) );
+  NAND2X0_RVT U303 ( .A1(n214), .A2(n48), .Y(n211) );
+  NAND4X0_RVT U304 ( .A1(n216), .A2(n194), .A3(n217), .A4(n218), .Y(lft_spd[6]) );
+  OA22X1_RVT U305 ( .A1(n53), .A2(n197), .A3(n199), .A4(n214), .Y(n218) );
+  NAND2X0_RVT U306 ( .A1(iSegwayMath_lft_torque[6]), .A2(n219), .Y(n217) );
+  OAI22X1_RVT U307 ( .A1(n220), .A2(n199), .A3(n215), .A4(n474), .Y(n219) );
+  NAND3X0_RVT U308 ( .A1(n215), .A2(n50), .A3(n33), .Y(n216) );
+  OA221X1_RVT U309 ( .A1(n197), .A2(n54), .A3(n215), .A4(n474), .A5(n221), .Y(
+        n116) );
+  OA221X1_RVT U310 ( .A1(n199), .A2(n222), .A3(n223), .A4(n51), .A5(n194), .Y(
+        n221) );
+  OA22X1_RVT U311 ( .A1(n474), .A2(n224), .A3(n199), .A4(n225), .Y(n223) );
+  NAND2X0_RVT U312 ( .A1(iSegwayMath_lft_torque[4]), .A2(
+        iSegwayMath_lft_torque[3]), .Y(n224) );
+  NAND2X0_RVT U313 ( .A1(n225), .A2(n51), .Y(n222) );
+  AO221X1_RVT U314 ( .A1(n33), .A2(n226), .A3(n52), .A4(n32), .A5(n227), .Y(
+        lft_spd[4]) );
+  AO21X1_RVT U315 ( .A1(n37), .A2(iSegwayMath_N80), .A3(n34), .Y(n227) );
+  AO221X1_RVT U316 ( .A1(n37), .A2(iSegwayMath_N79), .A3(n228), .A4(n54), .A5(
+        n34), .Y(lft_spd[3]) );
+  AO221X1_RVT U317 ( .A1(n37), .A2(n57), .A3(iSegwayMath_N80), .A4(n228), .A5(
+        n34), .Y(lft_spd[2]) );
+  AO21X1_RVT U318 ( .A1(iSegwayMath_N79), .A2(n228), .A3(n34), .Y(lft_spd[1])
+         );
+  NAND4X0_RVT U319 ( .A1(n229), .A2(n230), .A3(n231), .A4(n194), .Y(
+        lft_spd[10]) );
+  NAND2X0_RVT U320 ( .A1(n37), .A2(iSegwayMath_lft_torque[8]), .Y(n231) );
+  NAND3X0_RVT U322 ( .A1(iSegwayMath_lft_torque[10]), .A2(n198), .A3(n32), .Y(
+        n229) );
+  AO21X1_RVT U323 ( .A1(n228), .A2(n57), .A3(n34), .Y(lft_spd[0]) );
+  NAND2X0_RVT U324 ( .A1(n233), .A2(n35), .Y(n194) );
+  NAND2X0_RVT U325 ( .A1(n199), .A2(n474), .Y(n228) );
+  AO222X1_RVT U329 ( .A1(n237), .A2(n482), .A3(n238), .A4(
+        iSegwayMath_lft_torque[11]), .A5(n37), .A6(iSegwayMath_lft_torque[10]), 
+        .Y(lft_spd[11]) );
+  NAND2X0_RVT U330 ( .A1(pwr_up), .A2(n239), .Y(n197) );
+  AO21X1_RVT U331 ( .A1(n236), .A2(iSegwayMath_lft_torque[11]), .A3(n240), .Y(
+        n237) );
+  AO221X1_RVT U332 ( .A1(n238), .A2(n40), .A3(iSegwayMath_lft_torque[11]), 
+        .A4(n240), .A5(n241), .Y(n233) );
+  AND4X1_RVT U333 ( .A1(n236), .A2(n42), .A3(n41), .A4(n40), .Y(n241) );
+  AO22X1_RVT U334 ( .A1(n234), .A2(n242), .A3(n236), .A4(n243), .Y(n240) );
+  NAND2X0_RVT U335 ( .A1(n42), .A2(n41), .Y(n243) );
+  OR2X1_RVT U336 ( .A1(n201), .A2(iSegwayMath_lft_torque[9]), .Y(n198) );
+  NAND2X0_RVT U337 ( .A1(n45), .A2(n207), .Y(n201) );
+  NAND2X0_RVT U338 ( .A1(iSegwayMath_lft_torque[7]), .A2(n214), .Y(n207) );
+  NAND2X0_RVT U339 ( .A1(n50), .A2(n220), .Y(n214) );
+  NAND2X0_RVT U340 ( .A1(iSegwayMath_lft_torque[5]), .A2(n225), .Y(n220) );
+  NAND2X0_RVT U341 ( .A1(n53), .A2(n54), .Y(n225) );
+  NAND2X0_RVT U342 ( .A1(n43), .A2(iSegwayMath_lft_torque[10]), .Y(n242) );
+  NAND2X0_RVT U345 ( .A1(n46), .A2(iSegwayMath_lft_torque[9]), .Y(n232) );
+  NAND2X0_RVT U346 ( .A1(iSegwayMath_lft_torque[8]), .A2(n208), .Y(n202) );
+  AO21X1_RVT U347 ( .A1(iSegwayMath_lft_torque[6]), .A2(n215), .A3(
+        iSegwayMath_lft_torque[7]), .Y(n208) );
+  AO21X1_RVT U348 ( .A1(iSegwayMath_lft_torque[4]), .A2(
+        iSegwayMath_lft_torque[3]), .A3(iSegwayMath_lft_torque[5]), .Y(n215)
+         );
+  NAND2X0_RVT U350 ( .A1(n244), .A2(n245), .Y(n239) );
+  NAND2X0_RVT U353 ( .A1(n255), .A2(n256), .Y(n254) );
+  NAND2X0_RVT U355 ( .A1(n38), .A2(n44), .Y(n252) );
+  AO21X1_RVT U356 ( .A1(n258), .A2(n259), .A3(n260), .Y(n251) );
+  NAND2X0_RVT U357 ( .A1(iSegwayMath_N45), .A2(n262), .Y(n261) );
+  AO222X1_RVT U358 ( .A1(iSegwayMath_N80), .A2(n263), .A3(n39), .A4(n56), .A5(
+        iSegwayMath_N79), .A6(n55), .Y(n259) );
+  NAND2X0_RVT U359 ( .A1(iSegwayMath_N45), .A2(n57), .Y(n263) );
+  NAND2X0_RVT U360 ( .A1(n482), .A2(n265), .Y(n264) );
+  NAND2X0_RVT U361 ( .A1(n482), .A2(n267), .Y(n266) );
+  NAND2X0_RVT U362 ( .A1(n482), .A2(n269), .Y(n268) );
+  NAND4X0_RVT U363 ( .A1(n47), .A2(n41), .A3(n40), .A4(n44), .Y(n244) );
+  OR2X1_RVT U364 ( .A1(n269), .A2(iSegwayMath_lft_torque[8]), .Y(n257) );
+  OR2X1_RVT U365 ( .A1(n265), .A2(iSegwayMath_lft_torque[7]), .Y(n269) );
+  OR2X1_RVT U366 ( .A1(n267), .A2(iSegwayMath_lft_torque[6]), .Y(n265) );
+  OR3X1_RVT U367 ( .A1(iSegwayMath_lft_torque[4]), .A2(
+        iSegwayMath_lft_torque[5]), .A3(n262), .Y(n267) );
+  NAND4X0_RVT U368 ( .A1(n192), .A2(n56), .A3(n55), .A4(n54), .Y(n262) );
+  OA21X1_RVT U369 ( .A1(n270), .A2(n103), .A3(iSegwayMath_sub_36_carry[1]), 
+        .Y(n192) );
+  NAND2X0_RVT U370 ( .A1(n103), .A2(n270), .Y(iSegwayMath_sub_36_carry[1]) );
+  NAND2X0_RVT U371 ( .A1(steer_pot[8]), .A2(n276), .Y(n275) );
+  NAND2X0_RVT U372 ( .A1(steer_pot[7]), .A2(n276), .Y(n278) );
+  NAND2X0_RVT U373 ( .A1(steer_pot[6]), .A2(n276), .Y(n280) );
+  NAND2X0_RVT U374 ( .A1(steer_pot[5]), .A2(n276), .Y(n282) );
+  NAND2X0_RVT U375 ( .A1(steer_pot[4]), .A2(n276), .Y(n284) );
+  NAND2X0_RVT U376 ( .A1(steer_pot[3]), .A2(n276), .Y(n286) );
+  NAND2X0_RVT U377 ( .A1(steer_pot[2]), .A2(n276), .Y(n288) );
+  OA21X1_RVT U378 ( .A1(ss_tmr[7]), .A2(n59), .A3(n296), .Y(n291) );
+  NAND2X0_RVT U379 ( .A1(n297), .A2(n298), .Y(n290) );
+  OA21X1_RVT U380 ( .A1(n61), .A2(n300), .A3(n301), .Y(n293) );
+  NAND2X0_RVT U381 ( .A1(n295), .A2(n294), .Y(n299) );
+  NAND2X0_RVT U382 ( .A1(n62), .A2(n298), .Y(n294) );
+  NAND2X0_RVT U383 ( .A1(n304), .A2(n303), .Y(n295) );
+  NAND2X0_RVT U384 ( .A1(n305), .A2(n306), .Y(n303) );
+  AND2X1_RVT U385 ( .A1(iSegwayMath_mult_25_CARRYB_7__9_), .A2(
+        iSegwayMath_mult_25_SUMB_7__10_), .Y(n297) );
+  OR2X1_RVT U386 ( .A1(ss_tmr[7]), .A2(n76), .Y(n307) );
+  OA21X1_RVT U387 ( .A1(n63), .A2(n309), .A3(n310), .Y(n300) );
+  NAND2X0_RVT U388 ( .A1(n302), .A2(n301), .Y(n308) );
+  NAND2X0_RVT U389 ( .A1(n64), .A2(n306), .Y(n301) );
+  NAND2X0_RVT U390 ( .A1(n313), .A2(n312), .Y(n302) );
+  NAND2X0_RVT U391 ( .A1(n314), .A2(n315), .Y(n312) );
+  AND2X1_RVT U392 ( .A1(iSegwayMath_mult_25_SUMB_7__9_), .A2(
+        iSegwayMath_mult_25_CARRYB_7__8_), .Y(n305) );
+  OA21X1_RVT U393 ( .A1(n65), .A2(n317), .A3(n318), .Y(n309) );
+  NAND2X0_RVT U394 ( .A1(n311), .A2(n310), .Y(n316) );
+  NAND2X0_RVT U395 ( .A1(n66), .A2(n315), .Y(n310) );
+  NAND2X0_RVT U396 ( .A1(n321), .A2(n320), .Y(n311) );
+  NAND2X0_RVT U397 ( .A1(n322), .A2(n323), .Y(n320) );
+  AND2X1_RVT U398 ( .A1(iSegwayMath_mult_25_SUMB_7__8_), .A2(
+        iSegwayMath_mult_25_CARRYB_7__7_), .Y(n314) );
+  OA21X1_RVT U399 ( .A1(n67), .A2(n325), .A3(n326), .Y(n317) );
+  NAND2X0_RVT U400 ( .A1(n319), .A2(n318), .Y(n324) );
+  NAND2X0_RVT U401 ( .A1(n68), .A2(n323), .Y(n318) );
+  NAND2X0_RVT U402 ( .A1(n329), .A2(n328), .Y(n319) );
+  NAND2X0_RVT U403 ( .A1(n330), .A2(n331), .Y(n328) );
+  AND2X1_RVT U404 ( .A1(iSegwayMath_mult_25_SUMB_7__7_), .A2(
+        iSegwayMath_mult_25_CARRYB_7__6_), .Y(n322) );
+  OA21X1_RVT U405 ( .A1(n69), .A2(n333), .A3(n334), .Y(n325) );
+  NAND2X0_RVT U406 ( .A1(n327), .A2(n326), .Y(n332) );
+  NAND2X0_RVT U407 ( .A1(n70), .A2(n331), .Y(n326) );
+  NAND2X0_RVT U408 ( .A1(n337), .A2(n336), .Y(n327) );
+  NAND2X0_RVT U409 ( .A1(n338), .A2(n339), .Y(n336) );
+  AND2X1_RVT U410 ( .A1(iSegwayMath_mult_25_SUMB_7__6_), .A2(
+        iSegwayMath_mult_25_CARRYB_7__5_), .Y(n330) );
+  OA21X1_RVT U411 ( .A1(n71), .A2(n341), .A3(n342), .Y(n333) );
+  NAND2X0_RVT U412 ( .A1(n335), .A2(n334), .Y(n340) );
+  NAND3X0_RVT U413 ( .A1(n344), .A2(n339), .A3(
+        iSegwayMath_mult_25_CARRYB_8__3_), .Y(n334) );
+  AO21X1_RVT U414 ( .A1(iSegwayMath_mult_25_CARRYB_8__3_), .A2(n344), .A3(n345), .Y(n335) );
+  AND2X1_RVT U415 ( .A1(iSegwayMath_mult_25_SUMB_7__5_), .A2(
+        iSegwayMath_mult_25_CARRYB_7__4_), .Y(n338) );
+  NAND2X0_RVT U417 ( .A1(n343), .A2(n342), .Y(n346) );
+  AND2X1_RVT U418 ( .A1(n74), .A2(n296), .Y(n350) );
+  AO221X1_RVT U419 ( .A1(iSegwayMath_mult_25_SUMB_8__3_), .A2(n352), .A3(n74), 
+        .A4(n296), .A5(n351), .Y(n343) );
+  NAND2X0_RVT U420 ( .A1(n76), .A2(n353), .Y(n352) );
+  NAND2X0_RVT U421 ( .A1(n348), .A2(n349), .Y(n354) );
+  OR2X1_RVT U422 ( .A1(n355), .A2(iSegwayMath_mult_25_A2_9_), .Y(n349) );
+  NAND2X0_RVT U423 ( .A1(iSegwayMath_mult_25_A2_9_), .A2(n355), .Y(n348) );
+  NAND2X0_RVT U424 ( .A1(iSegwayMath_mult_25_CARRYB_7__2_), .A2(n356), .Y(n353) );
+  AND2X1_RVT U425 ( .A1(n357), .A2(n347), .Y(
+        iSegwayMath_soft_start_product[10]) );
+  NAND3X0_RVT U426 ( .A1(n358), .A2(n359), .A3(iSegwayMath_mult_25_A1_8_), .Y(
+        n347) );
+  AND2X1_RVT U428 ( .A1(iSegwayMath_steer_offset[1]), .A2(n360), .Y(
+        iSegwayMath_mult_31_CARRYB_1__0_) );
+  NAND2X0_RVT U429 ( .A1(steer_pot[1]), .A2(n276), .Y(n361) );
+  AND2X1_RVT U430 ( .A1(ss_tmr[7]), .A2(n481), .Y(iSegwayMath_mult_25_ab_7__9_) );
+  AND2X1_RVT U431 ( .A1(ss_tmr[7]), .A2(n363), .Y(iSegwayMath_mult_25_ab_7__8_) );
+  AND2X1_RVT U432 ( .A1(ss_tmr[7]), .A2(n364), .Y(iSegwayMath_mult_25_ab_7__7_) );
+  AND2X1_RVT U433 ( .A1(ss_tmr[7]), .A2(n365), .Y(iSegwayMath_mult_25_ab_7__6_) );
+  AND2X1_RVT U434 ( .A1(ss_tmr[7]), .A2(n366), .Y(iSegwayMath_mult_25_ab_7__5_) );
+  AND2X1_RVT U435 ( .A1(ss_tmr[7]), .A2(n367), .Y(iSegwayMath_mult_25_ab_7__4_) );
+  AND2X1_RVT U436 ( .A1(ss_tmr[7]), .A2(n368), .Y(iSegwayMath_mult_25_ab_7__2_) );
+  AND2X1_RVT U437 ( .A1(ss_tmr[7]), .A2(n369), .Y(iSegwayMath_mult_25_ab_7__1_) );
+  AND2X1_RVT U438 ( .A1(ss_tmr[7]), .A2(n370), .Y(
+        iSegwayMath_mult_25_ab_7__10_) );
+  AND2X1_RVT U439 ( .A1(ss_tmr[7]), .A2(n371), .Y(iSegwayMath_mult_25_ab_7__0_) );
+  AND2X1_RVT U440 ( .A1(ss_tmr[6]), .A2(n481), .Y(iSegwayMath_mult_25_ab_6__9_) );
+  AND2X1_RVT U441 ( .A1(ss_tmr[6]), .A2(n363), .Y(iSegwayMath_mult_25_ab_6__8_) );
+  AND2X1_RVT U442 ( .A1(ss_tmr[6]), .A2(n364), .Y(iSegwayMath_mult_25_ab_6__7_) );
+  AND2X1_RVT U443 ( .A1(ss_tmr[6]), .A2(n365), .Y(iSegwayMath_mult_25_ab_6__6_) );
+  AND2X1_RVT U444 ( .A1(ss_tmr[6]), .A2(n367), .Y(iSegwayMath_mult_25_ab_6__4_) );
+  AND2X1_RVT U445 ( .A1(ss_tmr[6]), .A2(n372), .Y(iSegwayMath_mult_25_ab_6__3_) );
+  AND2X1_RVT U446 ( .A1(ss_tmr[6]), .A2(n368), .Y(iSegwayMath_mult_25_ab_6__2_) );
+  AND2X1_RVT U447 ( .A1(ss_tmr[6]), .A2(n369), .Y(iSegwayMath_mult_25_ab_6__1_) );
+  NOR2X0_RVT U448 ( .A1(n76), .A2(ss_tmr[6]), .Y(iSegwayMath_mult_25_ab_6__11_) );
+  AND2X1_RVT U449 ( .A1(ss_tmr[6]), .A2(n370), .Y(
+        iSegwayMath_mult_25_ab_6__10_) );
+  AND2X1_RVT U450 ( .A1(ss_tmr[6]), .A2(n371), .Y(iSegwayMath_mult_25_ab_6__0_) );
+  AND2X1_RVT U451 ( .A1(ss_tmr[5]), .A2(n481), .Y(iSegwayMath_mult_25_ab_5__9_) );
+  AND2X1_RVT U452 ( .A1(ss_tmr[5]), .A2(n363), .Y(iSegwayMath_mult_25_ab_5__8_) );
+  AND2X1_RVT U453 ( .A1(ss_tmr[5]), .A2(n364), .Y(iSegwayMath_mult_25_ab_5__7_) );
+  AND2X1_RVT U454 ( .A1(ss_tmr[5]), .A2(n366), .Y(iSegwayMath_mult_25_ab_5__5_) );
+  AND2X1_RVT U455 ( .A1(ss_tmr[5]), .A2(n367), .Y(iSegwayMath_mult_25_ab_5__4_) );
+  AND2X1_RVT U456 ( .A1(ss_tmr[5]), .A2(n372), .Y(iSegwayMath_mult_25_ab_5__3_) );
+  AND2X1_RVT U457 ( .A1(ss_tmr[5]), .A2(n368), .Y(iSegwayMath_mult_25_ab_5__2_) );
+  AND2X1_RVT U458 ( .A1(ss_tmr[5]), .A2(n369), .Y(iSegwayMath_mult_25_ab_5__1_) );
+  NOR2X0_RVT U459 ( .A1(n76), .A2(ss_tmr[5]), .Y(iSegwayMath_mult_25_ab_5__11_) );
+  AND2X1_RVT U460 ( .A1(ss_tmr[5]), .A2(n370), .Y(
+        iSegwayMath_mult_25_ab_5__10_) );
+  AND2X1_RVT U461 ( .A1(ss_tmr[5]), .A2(n371), .Y(iSegwayMath_mult_25_ab_5__0_) );
+  AND2X1_RVT U462 ( .A1(ss_tmr[4]), .A2(n481), .Y(iSegwayMath_mult_25_ab_4__9_) );
+  AND2X1_RVT U463 ( .A1(ss_tmr[4]), .A2(n363), .Y(iSegwayMath_mult_25_ab_4__8_) );
+  AND2X1_RVT U464 ( .A1(ss_tmr[4]), .A2(n365), .Y(iSegwayMath_mult_25_ab_4__6_) );
+  AND2X1_RVT U465 ( .A1(ss_tmr[4]), .A2(n366), .Y(iSegwayMath_mult_25_ab_4__5_) );
+  AND2X1_RVT U466 ( .A1(ss_tmr[4]), .A2(n367), .Y(iSegwayMath_mult_25_ab_4__4_) );
+  AND2X1_RVT U467 ( .A1(ss_tmr[4]), .A2(n372), .Y(iSegwayMath_mult_25_ab_4__3_) );
+  AND2X1_RVT U468 ( .A1(ss_tmr[4]), .A2(n368), .Y(iSegwayMath_mult_25_ab_4__2_) );
+  AND2X1_RVT U469 ( .A1(ss_tmr[4]), .A2(n369), .Y(iSegwayMath_mult_25_ab_4__1_) );
+  NOR2X0_RVT U470 ( .A1(n76), .A2(ss_tmr[4]), .Y(iSegwayMath_mult_25_ab_4__11_) );
+  AND2X1_RVT U471 ( .A1(ss_tmr[4]), .A2(n370), .Y(
+        iSegwayMath_mult_25_ab_4__10_) );
+  AND2X1_RVT U472 ( .A1(ss_tmr[4]), .A2(n371), .Y(iSegwayMath_mult_25_ab_4__0_) );
+  AND2X1_RVT U473 ( .A1(ss_tmr[3]), .A2(n481), .Y(iSegwayMath_mult_25_ab_3__9_) );
+  AND2X1_RVT U474 ( .A1(ss_tmr[3]), .A2(n363), .Y(iSegwayMath_mult_25_ab_3__8_) );
+  AND2X1_RVT U475 ( .A1(ss_tmr[3]), .A2(n364), .Y(iSegwayMath_mult_25_ab_3__7_) );
+  AND2X1_RVT U476 ( .A1(ss_tmr[3]), .A2(n365), .Y(iSegwayMath_mult_25_ab_3__6_) );
+  AND2X1_RVT U477 ( .A1(ss_tmr[3]), .A2(n366), .Y(iSegwayMath_mult_25_ab_3__5_) );
+  AND2X1_RVT U478 ( .A1(ss_tmr[3]), .A2(n367), .Y(iSegwayMath_mult_25_ab_3__4_) );
+  AND2X1_RVT U479 ( .A1(ss_tmr[3]), .A2(n372), .Y(iSegwayMath_mult_25_ab_3__3_) );
+  AND2X1_RVT U480 ( .A1(ss_tmr[3]), .A2(n368), .Y(iSegwayMath_mult_25_ab_3__2_) );
+  AND2X1_RVT U481 ( .A1(ss_tmr[3]), .A2(n369), .Y(iSegwayMath_mult_25_ab_3__1_) );
+  NOR2X0_RVT U482 ( .A1(n76), .A2(ss_tmr[3]), .Y(iSegwayMath_mult_25_ab_3__11_) );
+  AND2X1_RVT U483 ( .A1(ss_tmr[3]), .A2(n370), .Y(
+        iSegwayMath_mult_25_ab_3__10_) );
+  AND2X1_RVT U484 ( .A1(ss_tmr[3]), .A2(n371), .Y(iSegwayMath_mult_25_ab_3__0_) );
+  AND2X1_RVT U485 ( .A1(ss_tmr[2]), .A2(n481), .Y(iSegwayMath_mult_25_ab_2__9_) );
+  AND2X1_RVT U486 ( .A1(ss_tmr[2]), .A2(n365), .Y(iSegwayMath_mult_25_ab_2__6_) );
+  AND2X1_RVT U487 ( .A1(ss_tmr[2]), .A2(n366), .Y(iSegwayMath_mult_25_ab_2__5_) );
+  AND2X1_RVT U488 ( .A1(ss_tmr[2]), .A2(n367), .Y(iSegwayMath_mult_25_ab_2__4_) );
+  AND2X1_RVT U489 ( .A1(ss_tmr[2]), .A2(n372), .Y(iSegwayMath_mult_25_ab_2__3_) );
+  AND2X1_RVT U490 ( .A1(ss_tmr[2]), .A2(n368), .Y(iSegwayMath_mult_25_ab_2__2_) );
+  AND2X1_RVT U491 ( .A1(ss_tmr[2]), .A2(n369), .Y(iSegwayMath_mult_25_ab_2__1_) );
+  NOR2X0_RVT U492 ( .A1(n76), .A2(ss_tmr[2]), .Y(iSegwayMath_mult_25_ab_2__11_) );
+  AND2X1_RVT U493 ( .A1(ss_tmr[2]), .A2(n370), .Y(
+        iSegwayMath_mult_25_ab_2__10_) );
+  AND2X1_RVT U494 ( .A1(ss_tmr[2]), .A2(n371), .Y(iSegwayMath_mult_25_ab_2__0_) );
+  NOR2X0_RVT U495 ( .A1(n76), .A2(ss_tmr[1]), .Y(iSegwayMath_mult_25_ab_1__11_) );
+  NAND2X0_RVT U496 ( .A1(ss_tmr[0]), .A2(n363), .Y(n380) );
+  NAND2X0_RVT U497 ( .A1(ss_tmr[1]), .A2(n365), .Y(n382) );
+  NAND2X0_RVT U498 ( .A1(ss_tmr[1]), .A2(n366), .Y(n384) );
+  NAND2X0_RVT U499 ( .A1(ss_tmr[1]), .A2(n367), .Y(n386) );
+  NAND2X0_RVT U500 ( .A1(ss_tmr[1]), .A2(n372), .Y(n388) );
+  NAND2X0_RVT U501 ( .A1(ss_tmr[1]), .A2(n368), .Y(n390) );
+  NAND2X0_RVT U502 ( .A1(ss_tmr[1]), .A2(n370), .Y(n394) );
+  AND2X1_RVT U503 ( .A1(iSegwayMath_mult_25_CARRYB_7__1_), .A2(
+        iSegwayMath_mult_25_SUMB_7__2_), .Y(iSegwayMath_mult_25_CARRYB_8__1_)
+         );
+  AO22X1_RVT U504 ( .A1(n373), .A2(iSegwayMath_mult_25_CARRYB_6__3_), .A3(
+        iSegwayMath_mult_25_SUMB_6__4_), .A4(n395), .Y(
+        iSegwayMath_mult_25_CARRYB_7__3_) );
+  OR2X1_RVT U505 ( .A1(iSegwayMath_mult_25_CARRYB_6__3_), .A2(n373), .Y(n395)
+         );
+  AND2X1_RVT U506 ( .A1(ss_tmr[7]), .A2(n372), .Y(n373) );
+  AO22X1_RVT U507 ( .A1(n77), .A2(n73), .A3(iSegwayMath_mult_25_CARRYB_5__5_), 
+        .A4(n396), .Y(iSegwayMath_mult_25_CARRYB_6__5_) );
+  NAND2X0_RVT U508 ( .A1(n374), .A2(n397), .Y(n396) );
+  NAND2X0_RVT U509 ( .A1(ss_tmr[6]), .A2(n366), .Y(n397) );
+  AO22X1_RVT U510 ( .A1(n81), .A2(n72), .A3(iSegwayMath_mult_25_CARRYB_4__6_), 
+        .A4(n400), .Y(iSegwayMath_mult_25_CARRYB_5__6_) );
+  NAND2X0_RVT U511 ( .A1(n399), .A2(n398), .Y(n400) );
+  NAND2X0_RVT U512 ( .A1(ss_tmr[5]), .A2(n365), .Y(n398) );
+  AO22X1_RVT U513 ( .A1(n401), .A2(iSegwayMath_mult_25_CARRYB_3__7_), .A3(
+        iSegwayMath_mult_25_SUMB_3__8_), .A4(n402), .Y(
+        iSegwayMath_mult_25_CARRYB_4__7_) );
+  OR2X1_RVT U514 ( .A1(iSegwayMath_mult_25_CARRYB_3__7_), .A2(n401), .Y(n402)
+         );
+  AND2X1_RVT U515 ( .A1(ss_tmr[4]), .A2(n364), .Y(n401) );
+  AO22X1_RVT U516 ( .A1(n518), .A2(n483), .A3(n375), .A4(n403), .Y(
+        iSegwayMath_mult_25_CARRYB_2__8_) );
+  NAND2X0_RVT U517 ( .A1(n404), .A2(n376), .Y(n403) );
+  AND2X1_RVT U518 ( .A1(ss_tmr[2]), .A2(n363), .Y(n375) );
+  NAND2X0_RVT U519 ( .A1(ss_tmr[1]), .A2(n362), .Y(n405) );
+  AO22X1_RVT U521 ( .A1(n78), .A2(n79), .A3(n377), .A4(n408), .Y(
+        iSegwayMath_mult_25_CARRYB_2__7_) );
+  NAND2X0_RVT U522 ( .A1(n409), .A2(n378), .Y(n408) );
+  AND2X1_RVT U523 ( .A1(ss_tmr[2]), .A2(n364), .Y(n377) );
+  AND2X1_RVT U524 ( .A1(ss_tmr[0]), .A2(n362), .Y(n407) );
+  NAND2X0_RVT U525 ( .A1(ss_tmr[1]), .A2(n363), .Y(n410) );
+  AND2X1_RVT U527 ( .A1(n364), .A2(ss_tmr[1]), .Y(n379) );
+  AO21X1_RVT U528 ( .A1(iPID_PID_sum[8]), .A2(n411), .A3(n82), .Y(n363) );
+  AND2X1_RVT U530 ( .A1(ss_tmr[0]), .A2(n370), .Y(n406) );
+  AO21X1_RVT U531 ( .A1(iPID_PID_sum[9]), .A2(n411), .A3(n82), .Y(n362) );
+  AND3X1_RVT U532 ( .A1(ss_tmr[1]), .A2(n365), .A3(n381), .Y(
+        iSegwayMath_mult_25_CARRYB_1__6_) );
+  AND2X1_RVT U533 ( .A1(ss_tmr[0]), .A2(n364), .Y(n381) );
+  AO21X1_RVT U534 ( .A1(iPID_PID_sum[7]), .A2(n411), .A3(n82), .Y(n364) );
+  AND3X1_RVT U535 ( .A1(ss_tmr[1]), .A2(n366), .A3(n383), .Y(
+        iSegwayMath_mult_25_CARRYB_1__5_) );
+  AND2X1_RVT U536 ( .A1(ss_tmr[0]), .A2(n365), .Y(n383) );
+  AO21X1_RVT U537 ( .A1(iPID_PID_sum[6]), .A2(n412), .A3(n82), .Y(n365) );
+  AND3X1_RVT U538 ( .A1(ss_tmr[1]), .A2(n367), .A3(n385), .Y(
+        iSegwayMath_mult_25_CARRYB_1__4_) );
+  AND2X1_RVT U539 ( .A1(ss_tmr[0]), .A2(n366), .Y(n385) );
+  AO21X1_RVT U540 ( .A1(iPID_PID_sum[5]), .A2(n411), .A3(n82), .Y(n366) );
+  AND3X1_RVT U541 ( .A1(ss_tmr[1]), .A2(n372), .A3(n387), .Y(
+        iSegwayMath_mult_25_CARRYB_1__3_) );
+  AND2X1_RVT U542 ( .A1(ss_tmr[0]), .A2(n367), .Y(n387) );
+  AO21X1_RVT U543 ( .A1(iPID_PID_sum[4]), .A2(n411), .A3(n82), .Y(n367) );
+  AND3X1_RVT U544 ( .A1(ss_tmr[1]), .A2(n368), .A3(n389), .Y(
+        iSegwayMath_mult_25_CARRYB_1__2_) );
+  AND2X1_RVT U545 ( .A1(ss_tmr[0]), .A2(n372), .Y(n389) );
+  AO21X1_RVT U546 ( .A1(iPID_PID_sum[3]), .A2(n411), .A3(n82), .Y(n372) );
+  AND2X1_RVT U547 ( .A1(n392), .A2(n391), .Y(iSegwayMath_mult_25_CARRYB_1__1_)
+         );
+  AND2X1_RVT U548 ( .A1(ss_tmr[0]), .A2(n368), .Y(n391) );
+  AO21X1_RVT U549 ( .A1(iPID_PID_sum[2]), .A2(n411), .A3(n82), .Y(n368) );
+  AND3X1_RVT U550 ( .A1(ss_tmr[1]), .A2(n370), .A3(n393), .Y(
+        iSegwayMath_mult_25_CARRYB_1__10_) );
+  NOR2X0_RVT U551 ( .A1(n475), .A2(ss_tmr[0]), .Y(n393) );
+  AO21X1_RVT U553 ( .A1(iPID_PID_sum[10]), .A2(n411), .A3(n82), .Y(n370) );
+  AND3X1_RVT U554 ( .A1(ss_tmr[0]), .A2(n371), .A3(n392), .Y(
+        iSegwayMath_mult_25_CARRYB_1__0_) );
+  AND2X1_RVT U555 ( .A1(ss_tmr[1]), .A2(n369), .Y(n392) );
+  AO21X1_RVT U556 ( .A1(iPID_PID_sum[1]), .A2(n411), .A3(n82), .Y(n369) );
+  AO21X1_RVT U557 ( .A1(n413), .A2(n411), .A3(n82), .Y(n371) );
+  NAND2X0_RVT U561 ( .A1(n417), .A2(n418), .Y(n414) );
+  AND2X1_RVT U564 ( .A1(iSegwayMath_mult_25_CARRYB_7__0_), .A2(
+        iSegwayMath_mult_25_SUMB_7__1_), .Y(n358) );
+  NAND2X0_RVT U566 ( .A1(iSegwayMath_steer_product[4]), .A2(en_steer), .Y(n271) );
+  AOI21X1_RVT U568 ( .A1(n289), .A2(steer_pot[10]), .A3(steer_pot[11]), .Y(
+        iSegwayMath_steer_offset[11]) );
+  AND2X1_RVT U569 ( .A1(n273), .A2(n272), .Y(n289) );
+  NAND2X0_RVT U570 ( .A1(n276), .A2(n105), .Y(n272) );
+  AND2X1_RVT U571 ( .A1(steer_pot[8]), .A2(n274), .Y(n273) );
+  AND2X1_RVT U572 ( .A1(steer_pot[7]), .A2(n277), .Y(n274) );
+  AND2X1_RVT U573 ( .A1(steer_pot[6]), .A2(n279), .Y(n277) );
+  AND2X1_RVT U574 ( .A1(steer_pot[5]), .A2(n281), .Y(n279) );
+  AND2X1_RVT U575 ( .A1(steer_pot[4]), .A2(n283), .Y(n281) );
+  AND2X1_RVT U576 ( .A1(steer_pot[3]), .A2(n285), .Y(n283) );
+  AND2X1_RVT U577 ( .A1(steer_pot[2]), .A2(n287), .Y(n285) );
+  AND2X1_RVT U578 ( .A1(steer_pot[1]), .A2(n104), .Y(n287) );
+  NAND2X0_RVT U579 ( .A1(steer_pot[0]), .A2(n276), .Y(n360) );
+  AND2X1_RVT U580 ( .A1(n422), .A2(n423), .Y(n276) );
+  NAND3X0_RVT U581 ( .A1(steer_pot[11]), .A2(steer_pot[10]), .A3(steer_pot[9]), 
+        .Y(n423) );
+  OR3X1_RVT U582 ( .A1(steer_pot[11]), .A2(steer_pot[9]), .A3(steer_pot[10]), 
+        .Y(n422) );
+  NAND2X0_RVT U583 ( .A1(iSegwayMath_mult_31_CARRYB_11__0_), .A2(en_steer), 
+        .Y(n463) );
+  NAND2X0_RVT U584 ( .A1(iSegwayMath_steer_product[11]), .A2(en_steer), .Y(
+        n465) );
+  NAND2X0_RVT U585 ( .A1(iSegwayMath_steer_product[10]), .A2(en_steer), .Y(
+        n466) );
+  NAND2X0_RVT U586 ( .A1(iSegwayMath_steer_product[9]), .A2(en_steer), .Y(n467) );
+  NAND2X0_RVT U587 ( .A1(iSegwayMath_steer_product[8]), .A2(en_steer), .Y(n468) );
+  NAND2X0_RVT U588 ( .A1(iSegwayMath_steer_product[7]), .A2(en_steer), .Y(n469) );
+  NAND2X0_RVT U589 ( .A1(iSegwayMath_steer_product[6]), .A2(en_steer), .Y(n470) );
+  NAND2X0_RVT U590 ( .A1(iSegwayMath_steer_product[5]), .A2(en_steer), .Y(n471) );
+  AO21X1_RVT U592 ( .A1(ptch[4]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[4]) );
+  AO22X1_RVT U595 ( .A1(iPID_integrator_sum[0]), .A2(n3), .A3(n425), .A4(
+        iPID_integrator[0]), .Y(iPID_n97) );
+  AO22X1_RVT U596 ( .A1(n3), .A2(iPID_integrator_sum[17]), .A3(n425), .A4(
+        iPID_n37), .Y(iPID_n96) );
+  AO22X1_RVT U597 ( .A1(iPID_integrator_sum[16]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[10]), .Y(iPID_n95) );
+  AO22X1_RVT U598 ( .A1(iPID_integrator_sum[15]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[9]), .Y(iPID_n94) );
+  AO22X1_RVT U599 ( .A1(iPID_integrator_sum[14]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[8]), .Y(iPID_n93) );
+  AO22X1_RVT U600 ( .A1(iPID_integrator_sum[13]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[7]), .Y(iPID_n92) );
+  AO22X1_RVT U601 ( .A1(iPID_integrator_sum[12]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[6]), .Y(iPID_n91) );
+  AO22X1_RVT U602 ( .A1(iPID_integrator_sum[11]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[5]), .Y(iPID_n90) );
+  AO22X1_RVT U603 ( .A1(iPID_integrator_sum[10]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[4]), .Y(iPID_n89) );
+  AO22X1_RVT U604 ( .A1(iPID_integrator_sum[9]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[3]), .Y(iPID_n88) );
+  AO22X1_RVT U605 ( .A1(iPID_integrator_sum[8]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[2]), .Y(iPID_n87) );
+  AO22X1_RVT U606 ( .A1(iPID_integrator_sum[7]), .A2(n3), .A3(n425), .A4(
+        iPID_I_term[1]), .Y(iPID_n86) );
+  AO22X1_RVT U607 ( .A1(iPID_integrator_sum[6]), .A2(n3), .A3(n425), .A4(n108), 
+        .Y(iPID_n85) );
+  AO22X1_RVT U608 ( .A1(iPID_integrator_sum[5]), .A2(n3), .A3(n425), .A4(
+        iPID_integrator[5]), .Y(iPID_n84) );
+  AO22X1_RVT U609 ( .A1(iPID_integrator_sum[4]), .A2(n3), .A3(n425), .A4(
+        iPID_integrator[4]), .Y(iPID_n83) );
+  AO22X1_RVT U610 ( .A1(iPID_integrator_sum[3]), .A2(n3), .A3(n425), .A4(
+        iPID_integrator[3]), .Y(iPID_n82) );
+  AO22X1_RVT U611 ( .A1(iPID_integrator_sum[2]), .A2(n3), .A3(n425), .A4(
+        iPID_integrator[2]), .Y(iPID_n81) );
+  AO22X1_RVT U612 ( .A1(iPID_integrator_sum[1]), .A2(n3), .A3(n425), .A4(
+        iPID_integrator[1]), .Y(iPID_n80) );
+  NAND4X0_RVT U614 ( .A1(vld), .A2(n427), .A3(n428), .A4(n93), .Y(n426) );
+  NAND3X0_RVT U615 ( .A1(n86), .A2(n478), .A3(iPID_integrator_sum[17]), .Y(
+        n428) );
+  OR3X1_RVT U616 ( .A1(n86), .A2(iPID_integrator_sum[17]), .A3(n478), .Y(n427)
+         );
+  AO22X1_RVT U617 ( .A1(n462), .A2(n429), .A3(n521), .A4(n107), .Y(iPID_n79)
+         );
+  AO21X1_RVT U618 ( .A1(n429), .A2(n431), .A3(n521), .Y(iPID_n78) );
+  AO21X1_RVT U619 ( .A1(iPID_N91), .A2(n429), .A3(n521), .Y(iPID_n77) );
+  AO21X1_RVT U620 ( .A1(iPID_N90), .A2(n525), .A3(n521), .Y(iPID_n76) );
+  AO21X1_RVT U621 ( .A1(iPID_N89), .A2(n525), .A3(n521), .Y(iPID_n75) );
+  AO21X1_RVT U622 ( .A1(iPID_N88), .A2(n525), .A3(n521), .Y(iPID_n74) );
+  AO21X1_RVT U623 ( .A1(iPID_N87), .A2(n525), .A3(n521), .Y(iPID_n73) );
+  AO21X1_RVT U624 ( .A1(iPID_N86), .A2(n525), .A3(n521), .Y(iPID_n72) );
+  AO21X1_RVT U625 ( .A1(iPID_N85), .A2(n525), .A3(n521), .Y(iPID_n71) );
+  AO22X1_RVT U626 ( .A1(iPID_N84), .A2(n429), .A3(n521), .A4(iPID_long_tmr[18]), .Y(iPID_n70) );
+  AO22X1_RVT U627 ( .A1(iPID_N83), .A2(n429), .A3(n521), .A4(iPID_long_tmr[17]), .Y(iPID_n69) );
+  AO22X1_RVT U628 ( .A1(iPID_N82), .A2(n429), .A3(n521), .A4(iPID_long_tmr[16]), .Y(iPID_n68) );
+  AO22X1_RVT U629 ( .A1(iPID_N81), .A2(n429), .A3(n522), .A4(iPID_long_tmr[15]), .Y(iPID_n67) );
+  AO22X1_RVT U630 ( .A1(iPID_N80), .A2(n429), .A3(n522), .A4(iPID_long_tmr[14]), .Y(iPID_n66) );
+  AO22X1_RVT U631 ( .A1(iPID_N79), .A2(n429), .A3(n522), .A4(iPID_long_tmr[13]), .Y(iPID_n65) );
+  AO22X1_RVT U632 ( .A1(iPID_N78), .A2(n429), .A3(n522), .A4(iPID_long_tmr[12]), .Y(iPID_n64) );
+  AO22X1_RVT U633 ( .A1(iPID_N77), .A2(n525), .A3(n522), .A4(iPID_long_tmr[11]), .Y(iPID_n63) );
+  AO22X1_RVT U634 ( .A1(iPID_N76), .A2(n525), .A3(n522), .A4(iPID_long_tmr[10]), .Y(iPID_n62) );
+  AO22X1_RVT U635 ( .A1(iPID_N75), .A2(n525), .A3(n522), .A4(iPID_long_tmr[9]), 
+        .Y(iPID_n61) );
+  AO22X1_RVT U636 ( .A1(iPID_N74), .A2(n525), .A3(n522), .A4(iPID_long_tmr[8]), 
+        .Y(iPID_n60) );
+  AO22X1_RVT U637 ( .A1(iPID_N73), .A2(n525), .A3(n522), .A4(iPID_long_tmr[7]), 
+        .Y(iPID_n59) );
+  AO22X1_RVT U638 ( .A1(iPID_N72), .A2(n525), .A3(n522), .A4(iPID_long_tmr[6]), 
+        .Y(iPID_n58) );
+  AO22X1_RVT U639 ( .A1(iPID_N71), .A2(n525), .A3(n522), .A4(iPID_long_tmr[5]), 
+        .Y(iPID_n57) );
+  AO22X1_RVT U640 ( .A1(iPID_N70), .A2(n525), .A3(n522), .A4(iPID_long_tmr[4]), 
+        .Y(iPID_n56) );
+  AO22X1_RVT U641 ( .A1(iPID_N69), .A2(n525), .A3(n523), .A4(iPID_long_tmr[3]), 
+        .Y(iPID_n55) );
+  AO22X1_RVT U642 ( .A1(iPID_N68), .A2(n525), .A3(n523), .A4(iPID_long_tmr[2]), 
+        .Y(iPID_n54) );
+  AO22X1_RVT U643 ( .A1(iPID_N67), .A2(n525), .A3(n522), .A4(iPID_long_tmr[1]), 
+        .Y(iPID_n53) );
+  AND2X1_RVT U644 ( .A1(pwr_up), .A2(n526), .Y(n430) );
+  OA21X1_RVT U645 ( .A1(n432), .A2(n433), .A3(pwr_up), .Y(n429) );
+  NAND4X0_RVT U646 ( .A1(ss_tmr[1]), .A2(ss_tmr[0]), .A3(ss_tmr[2]), .A4(
+        ss_tmr[3]), .Y(n433) );
+  NAND4X0_RVT U647 ( .A1(ss_tmr[4]), .A2(ss_tmr[5]), .A3(ss_tmr[6]), .A4(
+        ss_tmr[7]), .Y(n432) );
+  AND2X1_RVT U648 ( .A1(iPID_ptch_err_sat[3]), .A2(iPID_ptch_err_sat[0]), .Y(
+        iPID_mult_23_CARRYB_3__0_) );
+  AND2X1_RVT U649 ( .A1(n421), .A2(iPID_ptch_err_sat[0]), .Y(
+        iPID_add_0_root_add_0_root_add_25_2_carry[1]) );
+  OA21X1_RVT U650 ( .A1(n108), .A2(ptch_rt[6]), .A3(n434), .Y(n421) );
+  NAND2X0_RVT U651 ( .A1(ptch_rt[6]), .A2(n108), .Y(n434) );
+  NAND2X0_RVT U655 ( .A1(iPID_ptch_err_sat[8]), .A2(n519), .Y(n438) );
+  AO21X1_RVT U656 ( .A1(n441), .A2(n442), .A3(n85), .Y(n440) );
+  NAND3X0_RVT U657 ( .A1(n443), .A2(n444), .A3(n87), .Y(n437) );
+  NAND2X0_RVT U658 ( .A1(n87), .A2(n443), .Y(n442) );
+  NAND2X0_RVT U659 ( .A1(n520), .A2(iPID_ptch_err_sat[7]), .Y(n439) );
+  AO21X1_RVT U660 ( .A1(ptch[8]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[8]) );
+  OA21X1_RVT U661 ( .A1(n445), .A2(n446), .A3(n436), .Y(iPID_P_term[10]) );
+  AND2X1_RVT U663 ( .A1(n435), .A2(n519), .Y(n446) );
+  NAND2X0_RVT U665 ( .A1(iPID_mult_23_CARRYB_8__0_), .A2(iPID_ptch_err_sat[6]), 
+        .Y(n447) );
+  AO21X1_RVT U666 ( .A1(ptch[6]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[6]) );
+  AO21X1_RVT U667 ( .A1(ptch[7]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[7]) );
+  NAND2X0_RVT U670 ( .A1(ptch[15]), .A2(n450), .Y(n449) );
+  AND3X1_RVT U672 ( .A1(ptch[11]), .A2(ptch[10]), .A3(ptch[12]), .Y(n451) );
+  NAND2X0_RVT U673 ( .A1(n90), .A2(n452), .Y(n448) );
+  AO21X1_RVT U675 ( .A1(ptch_rt[15]), .A2(n454), .A3(iPID_D_term_12_), .Y(
+        iPID_D_term_9_) );
+  OR2X1_RVT U676 ( .A1(n456), .A2(ptch_rt[13]), .Y(n455) );
+  OR2X1_RVT U677 ( .A1(n458), .A2(ptch_rt[11]), .Y(n457) );
+  OR2X1_RVT U678 ( .A1(n460), .A2(ptch_rt[9]), .Y(n459) );
+  OR2X1_RVT U679 ( .A1(ptch_rt[7]), .A2(ptch_rt[6]), .Y(n461) );
+  NOR3X0_RVT U681 ( .A1(ptch_rt[13]), .A2(ptch_rt[14]), .A3(n456), .Y(n454) );
+  OR3X1_RVT U682 ( .A1(ptch_rt[11]), .A2(ptch_rt[12]), .A3(n458), .Y(n456) );
+  OR3X1_RVT U683 ( .A1(ptch_rt[10]), .A2(ptch_rt[9]), .A3(n460), .Y(n458) );
+  OR3X1_RVT U684 ( .A1(ptch_rt[7]), .A2(ptch_rt[8]), .A3(ptch_rt[6]), .Y(n460)
+         );
+  DFFARX2_RVT iPID_long_tmr_reg_20_ ( .D(iPID_n72), .CLK(clk), .RSTB(n529), 
+        .Q(ss_tmr[1]) );
+  FADDX1_RVT iPID_add_20_U1_0 ( .A(iPID_integrator[0]), .B(n511), .CI(1'b0), 
+        .CO(iPID_add_20_carry[1]), .S(iPID_integrator_sum[0]) );
+  XOR3X1_RVT iPID_add_20_U1_17 ( .A1(iPID_n37), .A2(n519), .A3(
+        iPID_add_20_carry[17]), .Y(iPID_integrator_sum[17]) );
+  FADDX1_RVT iSegwayMath_mult_25_S2_6_3 ( .A(iSegwayMath_mult_25_ab_6__3_), 
+        .B(iSegwayMath_mult_25_CARRYB_5__3_), .CI(
+        iSegwayMath_mult_25_SUMB_5__4_), .CO(iSegwayMath_mult_25_CARRYB_6__3_), 
+        .S(iSegwayMath_mult_25_SUMB_6__3_) );
+  FADDX1_RVT iPID_add_1_root_add_0_root_add_25_2_U1_14 ( .A(iPID_n37), .B(
+        iPID_D_term_12_), .CI(iPID_add_1_root_add_0_root_add_25_2_carry[14]), 
+        .CO(iPID_add_1_root_add_0_root_add_25_2_carry[15]), .S(iPID_N25) );
+  FADDX1_RVT iPID_add_0_root_add_0_root_add_25_2_U1_13 ( .A(iPID_N24), .B(n520), .CI(iPID_add_0_root_add_0_root_add_25_2_carry[13]), .CO(
+        iPID_add_0_root_add_0_root_add_25_2_carry[14]), .S(iPID_PID_sum[13])
+         );
+  FADDX1_RVT iPID_mult_23_S1_4_0 ( .A(iPID_ptch_err_sat[4]), .B(
+        iPID_ptch_err_sat[1]), .CI(iPID_mult_23_CARRYB_3__0_), .CO(
+        iPID_mult_23_CARRYB_4__0_), .S(iPID_P_term[4]) );
+  FADDX1_RVT iPID_add_20_U1_9 ( .A(iPID_I_term[3]), .B(n520), .CI(
+        iPID_add_20_carry[9]), .CO(iPID_add_20_carry[10]), .S(
+        iPID_integrator_sum[9]) );
+  FADDX1_RVT iPID_add_20_U1_11 ( .A(iPID_I_term[5]), .B(n520), .CI(
+        iPID_add_20_carry[11]), .CO(iPID_add_20_carry[12]), .S(
+        iPID_integrator_sum[11]) );
+  FADDX1_RVT iPID_add_20_U1_12 ( .A(iPID_I_term[6]), .B(n520), .CI(
+        iPID_add_20_carry[12]), .CO(iPID_add_20_carry[13]), .S(
+        iPID_integrator_sum[12]) );
+  FADDX1_RVT iPID_add_20_U1_14 ( .A(iPID_I_term[8]), .B(n520), .CI(
+        iPID_add_20_carry[14]), .CO(iPID_add_20_carry[15]), .S(
+        iPID_integrator_sum[14]) );
+  FADDX1_RVT iPID_add_20_U1_15 ( .A(iPID_I_term[9]), .B(n520), .CI(
+        iPID_add_20_carry[15]), .CO(iPID_add_20_carry[16]), .S(
+        iPID_integrator_sum[15]) );
+  OR2X1_RVT U685 ( .A1(ptch[12]), .A2(ptch[11]), .Y(n510) );
+  AND2X1_RVT U686 ( .A1(ptch[13]), .A2(ptch[9]), .Y(n472) );
+  AND2X1_RVT U687 ( .A1(pwr_up), .A2(n38), .Y(n473) );
+  AND2X1_RVT U688 ( .A1(n473), .A2(n479), .Y(n234) );
+  IBUFFX2_RVT U689 ( .A(n482), .Y(n38) );
+  AND3X1_RVT U690 ( .A1(n43), .A2(iSegwayMath_lft_torque[10]), .A3(n234), .Y(
+        n238) );
+  NAND3X0_RVT U691 ( .A1(n472), .A2(ptch[14]), .A3(n451), .Y(n450) );
+  AO21X2_RVT U692 ( .A1(n358), .A2(n359), .A3(iSegwayMath_mult_25_A1_8_), .Y(
+        n357) );
+  OR2X2_RVT U693 ( .A1(n417), .A2(n513), .Y(n412) );
+  IBUFFX2_RVT U694 ( .A(lft_spd[11]), .Y(n35) );
+  AO21X2_RVT U695 ( .A1(ptch[3]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[3]) );
+  AO21X1_RVT U696 ( .A1(ptch[1]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[1]) );
+  AO21X2_RVT U697 ( .A1(ptch[2]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[2]) );
+  AND2X2_RVT U698 ( .A1(n448), .A2(n449), .Y(n424) );
+  AND2X2_RVT U699 ( .A1(n414), .A2(n412), .Y(n411) );
+  NBUFFX2_RVT U700 ( .A(n209), .Y(n474) );
+  XOR2X1_RVT U701 ( .A1(iSegwayMath_mult_25_CARRYB_7__5_), .A2(
+        iSegwayMath_mult_25_SUMB_7__6_), .Y(n339) );
+  INVX1_RVT U702 ( .A(n335), .Y(n69) );
+  INVX1_RVT U703 ( .A(n377), .Y(n476) );
+  NAND4X0_RVT U704 ( .A1(n517), .A2(n437), .A3(n438), .A4(n439), .Y(
+        iPID_P_term[12]) );
+  XNOR3X1_RVT U705 ( .A1(iPID_n37), .A2(iPID_D_term_12_), .A3(
+        iPID_add_1_root_add_0_root_add_25_2_carry[15]), .Y(n515) );
+  XNOR2X1_RVT U706 ( .A1(n512), .A2(n440), .Y(iPID_P_term[11]) );
+  XOR2X1_RVT U707 ( .A1(n338), .A2(n339), .Y(n345) );
+  INVX1_RVT U708 ( .A(n343), .Y(n71) );
+  INVX0_RVT U709 ( .A(n483), .Y(n404) );
+  XNOR2X1_RVT U710 ( .A1(n393), .A2(n394), .Y(iSegwayMath_mult_25_SUMB_1__10_)
+         );
+  XOR2X1_RVT U711 ( .A1(n460), .A2(ptch_rt[9]), .Y(iPID_D_term_3_) );
+  XNOR2X1_RVT U712 ( .A1(n383), .A2(n384), .Y(iSegwayMath_mult_25_SUMB_1__5_)
+         );
+  XNOR3X1_RVT U713 ( .A1(n401), .A2(iSegwayMath_mult_25_CARRYB_3__7_), .A3(
+        iSegwayMath_mult_25_SUMB_3__8_), .Y(n399) );
+  XOR3X1_RVT U714 ( .A1(iPID_ptch_err_sat[5]), .A2(iPID_ptch_err_sat[2]), .A3(
+        iPID_mult_23_CARRYB_4__0_), .Y(iPID_P_term[5]) );
+  XOR2X1_RVT U715 ( .A1(n435), .A2(n520), .Y(iPID_P_term[9]) );
+  XOR3X1_RVT U716 ( .A1(n91), .A2(iPID_I_term[1]), .A3(iPID_D_term_1_), .Y(
+        iPID_N12) );
+  XOR2X1_RVT U717 ( .A1(iSegwayMath_mult_25_CARRYB_8__3_), .A2(n344), .Y(n351)
+         );
+  XOR2X1_RVT U718 ( .A1(n264), .A2(iSegwayMath_lft_torque[7]), .Y(n248) );
+  XOR2X1_RVT U719 ( .A1(n324), .A2(n317), .Y(
+        iSegwayMath_soft_start_product[15]) );
+  INVX1_RVT U720 ( .A(n448), .Y(n89) );
+  INVX1_RVT U721 ( .A(n520), .Y(n86) );
+  XOR2X1_RVT U722 ( .A1(n332), .A2(n325), .Y(
+        iSegwayMath_soft_start_product[14]) );
+  XOR2X1_RVT U723 ( .A1(n340), .A2(n333), .Y(
+        iSegwayMath_soft_start_product[13]) );
+  XOR2X1_RVT U724 ( .A1(n308), .A2(n300), .Y(
+        iSegwayMath_soft_start_product[17]) );
+  XOR2X1_RVT U725 ( .A1(n316), .A2(n309), .Y(
+        iSegwayMath_soft_start_product[16]) );
+  XNOR3X1_RVT U726 ( .A1(n290), .A2(n291), .A3(n292), .Y(
+        iSegwayMath_soft_start_product[19]) );
+  OAI21X1_RVT U727 ( .A1(n60), .A2(n293), .A3(n294), .Y(n292) );
+  XOR2X1_RVT U728 ( .A1(n299), .A2(n293), .Y(
+        iSegwayMath_soft_start_product[18]) );
+  NAND2X0_RVT U729 ( .A1(n234), .A2(n235), .Y(n209) );
+  AND3X2_RVT U730 ( .A1(ss_tmr[1]), .A2(n362), .A3(n406), .Y(
+        iSegwayMath_mult_25_CARRYB_1__9_) );
+  INVX1_RVT U731 ( .A(n296), .Y(n475) );
+  AO21X2_RVT U732 ( .A1(n411), .A2(iPID_PID_sum[11]), .A3(n83), .Y(n296) );
+  XOR3X2_RVT U733 ( .A1(n378), .A2(n476), .A3(n79), .Y(
+        iSegwayMath_mult_25_SUMB_2__7_) );
+  XOR2X1_RVT U734 ( .A1(n86), .A2(iPID_N25), .Y(n477) );
+  INVX1_RVT U735 ( .A(n449), .Y(n88) );
+  INVX2_RVT U736 ( .A(n464), .Y(n94) );
+  NAND2X1_RVT U737 ( .A1(iSegwayMath_steer_offset[11]), .A2(en_steer), .Y(n464) );
+  AND2X1_RVT U738 ( .A1(n244), .A2(n245), .Y(n479) );
+  OR2X1_RVT U739 ( .A1(n520), .A2(iPID_N25), .Y(n420) );
+  NAND3X2_RVT U740 ( .A1(ss_tmr[0]), .A2(n363), .A3(n379), .Y(n378) );
+  XOR2X1_RVT U741 ( .A1(iSegwayMath_mult_25_CARRYB_7__6_), .A2(
+        iSegwayMath_mult_25_SUMB_7__7_), .Y(n331) );
+  XNOR3X1_RVT U742 ( .A1(n398), .A2(iSegwayMath_mult_25_CARRYB_4__6_), .A3(
+        n399), .Y(n374) );
+  NBUFFX2_RVT U743 ( .A(iPID_ptch_err_sat[3]), .Y(n480) );
+  NBUFFX2_RVT U744 ( .A(n362), .Y(n481) );
+  XOR3X2_RVT U745 ( .A1(iSegwayMath_soft_start_product[19]), .A2(n94), .A3(
+        iSegwayMath_add_34_carry[12]), .Y(n482) );
+  XOR3X2_RVT U746 ( .A1(iSegwayMath_mult_25_CARRYB_5__5_), .A2(n397), .A3(n374), .Y(iSegwayMath_mult_25_SUMB_6__5_) );
+  XNOR2X2_RVT U747 ( .A1(n405), .A2(n406), .Y(n483) );
+  AND2X1_RVT U748 ( .A1(ss_tmr[0]), .A2(n362), .Y(n484) );
+  XOR3X2_RVT U749 ( .A1(iPID_P_term[3]), .A2(iPID_N14), .A3(
+        iPID_add_0_root_add_0_root_add_25_2_carry[3]), .Y(iPID_PID_sum[3]) );
+  NAND2X0_RVT U750 ( .A1(iPID_P_term[3]), .A2(
+        iPID_add_0_root_add_0_root_add_25_2_carry[3]), .Y(n485) );
+  NAND2X0_RVT U751 ( .A1(iPID_N14), .A2(
+        iPID_add_0_root_add_0_root_add_25_2_carry[3]), .Y(n486) );
+  NAND2X0_RVT U752 ( .A1(iPID_N14), .A2(iPID_P_term[3]), .Y(n487) );
+  NAND3X0_RVT U753 ( .A1(n487), .A2(n486), .A3(n485), .Y(
+        iPID_add_0_root_add_0_root_add_25_2_carry[4]) );
+  NAND2X0_RVT U754 ( .A1(n91), .A2(iPID_D_term_1_), .Y(n488) );
+  NAND2X0_RVT U755 ( .A1(iPID_I_term[1]), .A2(iPID_D_term_1_), .Y(n489) );
+  NAND2X0_RVT U756 ( .A1(iPID_I_term[1]), .A2(n91), .Y(n490) );
+  NAND3X0_RVT U757 ( .A1(n490), .A2(n489), .A3(n488), .Y(
+        iPID_add_1_root_add_0_root_add_25_2_carry[2]) );
+  XOR2X1_RVT U758 ( .A1(iPID_D_term_3_), .A2(iPID_I_term[3]), .Y(n491) );
+  XOR2X1_RVT U759 ( .A1(iPID_add_1_root_add_0_root_add_25_2_carry[3]), .A2(
+        n491), .Y(iPID_N14) );
+  NAND2X0_RVT U760 ( .A1(iPID_D_term_3_), .A2(
+        iPID_add_1_root_add_0_root_add_25_2_carry[3]), .Y(n492) );
+  NAND2X0_RVT U761 ( .A1(iPID_I_term[3]), .A2(
+        iPID_add_1_root_add_0_root_add_25_2_carry[3]), .Y(n493) );
+  NAND2X0_RVT U762 ( .A1(iPID_I_term[3]), .A2(iPID_D_term_3_), .Y(n494) );
+  NAND3X0_RVT U763 ( .A1(n493), .A2(n494), .A3(n492), .Y(
+        iPID_add_1_root_add_0_root_add_25_2_carry[4]) );
+  NAND2X0_RVT U764 ( .A1(iPID_ptch_err_sat[5]), .A2(iPID_mult_23_CARRYB_4__0_), 
+        .Y(n495) );
+  NAND2X0_RVT U765 ( .A1(iPID_ptch_err_sat[2]), .A2(iPID_mult_23_CARRYB_4__0_), 
+        .Y(n496) );
+  NAND2X0_RVT U766 ( .A1(iPID_ptch_err_sat[2]), .A2(iPID_ptch_err_sat[5]), .Y(
+        n497) );
+  NAND3X0_RVT U767 ( .A1(n497), .A2(n496), .A3(n495), .Y(
+        iPID_mult_23_CARRYB_5__0_) );
+  AO21X2_RVT U768 ( .A1(ptch[5]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[5]) );
+  AO21X2_RVT U769 ( .A1(n232), .A2(n41), .A3(n474), .Y(n230) );
+  XOR2X2_RVT U770 ( .A1(ptch_rt[7]), .A2(ptch_rt[6]), .Y(iPID_D_term_1_) );
+  OR3X1_RVT U771 ( .A1(n510), .A2(ptch[10]), .A3(n498), .Y(n452) );
+  OR3X1_RVT U772 ( .A1(ptch[14]), .A2(ptch[9]), .A3(ptch[13]), .Y(n498) );
+  AND3X2_RVT U773 ( .A1(ss_tmr[1]), .A2(n363), .A3(n407), .Y(n518) );
+  XOR3X2_RVT U774 ( .A1(iPID_N23), .A2(iPID_P_term[12]), .A3(
+        iPID_add_0_root_add_0_root_add_25_2_carry[12]), .Y(iPID_PID_sum[12])
+         );
+  NAND2X0_RVT U775 ( .A1(iPID_add_0_root_add_0_root_add_25_2_carry[12]), .A2(
+        iPID_N23), .Y(n499) );
+  NAND2X0_RVT U776 ( .A1(iPID_P_term[12]), .A2(
+        iPID_add_0_root_add_0_root_add_25_2_carry[12]), .Y(n500) );
+  NAND2X0_RVT U777 ( .A1(iPID_P_term[12]), .A2(iPID_N23), .Y(n501) );
+  NAND3X0_RVT U778 ( .A1(n500), .A2(n499), .A3(n501), .Y(
+        iPID_add_0_root_add_0_root_add_25_2_carry[13]) );
+  NAND2X0_RVT U779 ( .A1(n503), .A2(lft_spd[11]), .Y(n502) );
+  INVX1_RVT U780 ( .A(n233), .Y(n503) );
+  NAND2X0_RVT U781 ( .A1(n503), .A2(lft_spd[11]), .Y(n235) );
+  NAND3X0_RVT U782 ( .A1(n445), .A2(n520), .A3(n435), .Y(n436) );
+  AND3X1_RVT U783 ( .A1(n445), .A2(n520), .A3(n435), .Y(n512) );
+  NAND3X2_RVT U784 ( .A1(n482), .A2(n257), .A3(iSegwayMath_lft_torque[9]), .Y(
+        n253) );
+  OR2X1_RVT U785 ( .A1(n509), .A2(n504), .Y(n245) );
+  AO221X1_RVT U786 ( .A1(n251), .A2(n250), .A3(n252), .A4(n253), .A5(n254), 
+        .Y(n504) );
+  AND3X1_RVT U787 ( .A1(n479), .A2(pwr_up), .A3(n482), .Y(n236) );
+  NAND2X4_RVT U788 ( .A1(n505), .A2(n449), .Y(n520) );
+  NAND2X0_RVT U789 ( .A1(n424), .A2(ptch[9]), .Y(n505) );
+  NAND3X2_RVT U790 ( .A1(n445), .A2(n520), .A3(n435), .Y(n517) );
+  NOR2X2_RVT U791 ( .A1(n454), .A2(ptch_rt[15]), .Y(iPID_D_term_12_) );
+  NAND2X0_RVT U792 ( .A1(n94), .A2(iSegwayMath_soft_start_product[18]), .Y(
+        n508) );
+  XOR3X2_RVT U793 ( .A1(iSegwayMath_soft_start_product[18]), .A2(n94), .A3(
+        iSegwayMath_add_34_carry[10]), .Y(iSegwayMath_lft_torque[10]) );
+  NAND2X0_RVT U794 ( .A1(iSegwayMath_soft_start_product[18]), .A2(
+        iSegwayMath_add_34_carry[10]), .Y(n506) );
+  NAND2X0_RVT U795 ( .A1(iSegwayMath_add_34_carry[10]), .A2(n94), .Y(n507) );
+  NAND3X0_RVT U796 ( .A1(n508), .A2(n507), .A3(n506), .Y(
+        iSegwayMath_add_34_carry[11]) );
+  DELLN3X2_RVT U797 ( .A(iPID_ptch_err_sat[0]), .Y(n511) );
+  NAND3X0_RVT U798 ( .A1(n246), .A2(n247), .A3(n248), .Y(n509) );
+  XOR2X1_RVT U799 ( .A1(n268), .A2(iSegwayMath_lft_torque[8]), .Y(n246) );
+  XOR2X1_RVT U800 ( .A1(n266), .A2(iSegwayMath_lft_torque[6]), .Y(n247) );
+  XOR2X2_RVT U801 ( .A1(iSegwayMath_mult_25_SUMB_7__4_), .A2(
+        iSegwayMath_mult_25_CARRYB_7__3_), .Y(iSegwayMath_mult_25_SUMB_8__3_)
+         );
+  AO21X1_RVT U802 ( .A1(ptch[0]), .A2(n424), .A3(n89), .Y(iPID_ptch_err_sat[0]) );
+  XNOR2X2_RVT U803 ( .A1(n477), .A2(
+        iPID_add_0_root_add_0_root_add_25_2_carry[14]), .Y(n416) );
+  INVX0_RVT U804 ( .A(n125), .Y(n5) );
+  INVX0_RVT U805 ( .A(n353), .Y(n74) );
+  NOR2X1_RVT U806 ( .A1(n271), .A2(n270), .Y(iSegwayMath_add_34_carry[1]) );
+  INVX0_RVT U807 ( .A(n378), .Y(n78) );
+  INVX1_RVT U808 ( .A(n429), .Y(n526) );
+  OR2X2_RVT U809 ( .A1(n514), .A2(n164), .Y(n123) );
+  INVX1_RVT U810 ( .A(pwr_up), .Y(n514) );
+  XOR3X2_RVT U811 ( .A1(iSegwayMath_mult_25_SUMB_8__3_), .A2(n76), .A3(n353), 
+        .Y(n355) );
+  INVX0_RVT U812 ( .A(n183), .Y(n16) );
+  INVX1_RVT U813 ( .A(n232), .Y(n43) );
+  INVX1_RVT U814 ( .A(n198), .Y(n42) );
+  INVX1_RVT U815 ( .A(n257), .Y(n47) );
+  INVX1_RVT U816 ( .A(n296), .Y(n76) );
+  INVX0_RVT U817 ( .A(n437), .Y(n85) );
+  INVX1_RVT U818 ( .A(n194), .Y(n34) );
+  INVX0_RVT U819 ( .A(rght_spd[4]), .Y(n4) );
+  INVX1_RVT U820 ( .A(n327), .Y(n67) );
+  INVX1_RVT U821 ( .A(n319), .Y(n65) );
+  INVX1_RVT U822 ( .A(n120), .Y(n7) );
+  INVX1_RVT U823 ( .A(n311), .Y(n63) );
+  INVX1_RVT U824 ( .A(iSegwayMath_lft_torque[10]), .Y(n41) );
+  INVX1_RVT U825 ( .A(n302), .Y(n61) );
+  INVX0_RVT U826 ( .A(n191), .Y(n19) );
+  INVX1_RVT U827 ( .A(iSegwayMath_lft_torque[9]), .Y(n44) );
+  INVX1_RVT U828 ( .A(n168), .Y(n15) );
+  INVX1_RVT U829 ( .A(n202), .Y(n46) );
+  INVX1_RVT U830 ( .A(n128), .Y(n21) );
+  INVX1_RVT U831 ( .A(n167), .Y(n14) );
+  INVX1_RVT U832 ( .A(n192), .Y(n57) );
+  INVX1_RVT U833 ( .A(n208), .Y(n49) );
+  INVX0_RVT U834 ( .A(lft_spd[4]), .Y(n31) );
+  INVX1_RVT U835 ( .A(iSegwayMath_N153), .Y(n30) );
+  INVX1_RVT U836 ( .A(iSegwayMath_N154), .Y(n29) );
+  INVX0_RVT U837 ( .A(n189), .Y(n11) );
+  INVX1_RVT U838 ( .A(n134), .Y(n23) );
+  OAI221X1_RVT U839 ( .A1(n125), .A2(n137), .A3(n138), .A4(n22), .A5(n120), 
+        .Y(n136) );
+  XOR2X1_RVT U840 ( .A1(n25), .A2(iSegwayMath_N119), .Y(n181) );
+  INVX0_RVT U841 ( .A(rght_spd[11]), .Y(n8) );
+  XOR2X2_RVT U842 ( .A1(iSegwayMath_mult_25_SUMB_8__2_), .A2(
+        iSegwayMath_mult_25_CARRYB_8__1_), .Y(iSegwayMath_mult_25_A1_8_) );
+  XOR2X1_RVT U843 ( .A1(n179), .A2(iSegwayMath_rght_torque[8]), .Y(n175) );
+  XOR2X1_RVT U844 ( .A1(n179), .A2(iSegwayMath_rght_torque[7]), .Y(n174) );
+  INVX0_RVT U845 ( .A(n474), .Y(n33) );
+  XOR2X1_RVT U846 ( .A1(n187), .A2(iSegwayMath_rght_torque[4]), .Y(n186) );
+  XOR2X1_RVT U847 ( .A1(n179), .A2(iSegwayMath_rght_torque[6]), .Y(n173) );
+  XOR2X1_RVT U848 ( .A1(n28), .A2(iSegwayMath_N119), .Y(n185) );
+  INVX1_RVT U849 ( .A(n135), .Y(n6) );
+  INVX0_RVT U850 ( .A(iSegwayMath_N119), .Y(n12) );
+  INVX1_RVT U851 ( .A(n226), .Y(n52) );
+  XNOR2X1_RVT U852 ( .A1(n53), .A2(iSegwayMath_lft_torque[3]), .Y(n226) );
+  OAI221X1_RVT U853 ( .A1(n350), .A2(iSegwayMath_mult_25_SUMB_8__3_), .A3(n296), .A4(n74), .A5(n351), .Y(n342) );
+  INVX0_RVT U854 ( .A(n199), .Y(n32) );
+  INVX1_RVT U855 ( .A(iSegwayMath_lft_torque[11]), .Y(n40) );
+  INVX0_RVT U856 ( .A(n399), .Y(n72) );
+  INVX1_RVT U857 ( .A(n152), .Y(n26) );
+  XNOR2X1_RVT U858 ( .A1(n27), .A2(iSegwayMath_rght_torque[3]), .Y(n152) );
+  INVX0_RVT U859 ( .A(n116), .Y(lft_spd[5]) );
+  INVX0_RVT U860 ( .A(n112), .Y(rght_spd[5]) );
+  INVX0_RVT U861 ( .A(iSegwayMath_rght_torque[10]), .Y(n17) );
+  INVX1_RVT U862 ( .A(iSegwayMath_rght_torque[11]), .Y(n13) );
+  INVX0_RVT U863 ( .A(iSegwayMath_rght_torque[9]), .Y(n18) );
+  INVX1_RVT U864 ( .A(n336), .Y(n70) );
+  XNOR2X1_RVT U865 ( .A1(n330), .A2(n331), .Y(n337) );
+  INVX1_RVT U866 ( .A(n328), .Y(n68) );
+  XNOR2X1_RVT U867 ( .A1(n322), .A2(n323), .Y(n329) );
+  XOR2X1_RVT U868 ( .A1(n444), .A2(n439), .Y(n441) );
+  INVX1_RVT U869 ( .A(n320), .Y(n66) );
+  INVX1_RVT U870 ( .A(iSegwayMath_lft_torque[3]), .Y(n54) );
+  INVX1_RVT U871 ( .A(iSegwayMath_lft_torque[8]), .Y(n45) );
+  XNOR2X1_RVT U872 ( .A1(n314), .A2(n315), .Y(n321) );
+  INVX1_RVT U873 ( .A(iSegwayMath_rght_torque[8]), .Y(n20) );
+  INVX1_RVT U874 ( .A(iSegwayMath_rght_torque[3]), .Y(n28) );
+  INVX1_RVT U875 ( .A(iSegwayMath_lft_torque[6]), .Y(n50) );
+  INVX1_RVT U876 ( .A(iSegwayMath_rght_torque[6]), .Y(n24) );
+  INVX1_RVT U877 ( .A(iSegwayMath_rght_torque[5]), .Y(n25) );
+  INVX1_RVT U878 ( .A(n312), .Y(n64) );
+  INVX1_RVT U879 ( .A(iSegwayMath_lft_torque[4]), .Y(n53) );
+  INVX1_RVT U880 ( .A(iSegwayMath_N80), .Y(n55) );
+  XNOR2X1_RVT U881 ( .A1(n305), .A2(n306), .Y(n313) );
+  INVX1_RVT U882 ( .A(iSegwayMath_rght_torque[4]), .Y(n27) );
+  INVX1_RVT U883 ( .A(n295), .Y(n60) );
+  INVX1_RVT U884 ( .A(iSegwayMath_N79), .Y(n56) );
+  INVX1_RVT U885 ( .A(iSegwayMath_lft_torque[7]), .Y(n48) );
+  INVX1_RVT U886 ( .A(iSegwayMath_rght_torque[7]), .Y(n22) );
+  INVX1_RVT U887 ( .A(iSegwayMath_lft_torque[5]), .Y(n51) );
+  INVX1_RVT U888 ( .A(n463), .Y(n95) );
+  INVX1_RVT U889 ( .A(n465), .Y(n96) );
+  INVX1_RVT U890 ( .A(n466), .Y(n97) );
+  INVX1_RVT U891 ( .A(n467), .Y(n98) );
+  INVX1_RVT U892 ( .A(n468), .Y(n99) );
+  INVX1_RVT U893 ( .A(n469), .Y(n100) );
+  AND4X1_RVT U894 ( .A1(iPID_PID_sum[13]), .A2(iPID_PID_sum[12]), .A3(n416), 
+        .A4(iPID_PID_sum[11]), .Y(n513) );
+  INVX1_RVT U895 ( .A(n123), .Y(n9) );
+  INVX1_RVT U896 ( .A(n470), .Y(n101) );
+  NAND2X2_RVT U897 ( .A1(n161), .A2(n160), .Y(n125) );
+  INVX1_RVT U898 ( .A(n471), .Y(n102) );
+  INVX1_RVT U899 ( .A(n197), .Y(n37) );
+  XNOR2X1_RVT U900 ( .A1(iSegwayMath_mult_25_CARRYB_7__0_), .A2(
+        iSegwayMath_mult_25_SUMB_7__1_), .Y(n270) );
+  XOR2X1_RVT U901 ( .A1(n391), .A2(n392), .Y(iSegwayMath_mult_25_SUMB_1__1_)
+         );
+  XOR2X1_RVT U902 ( .A1(iSegwayMath_mult_25_CARRYB_7__7_), .A2(
+        iSegwayMath_mult_25_SUMB_7__8_), .Y(n323) );
+  XOR2X1_RVT U903 ( .A1(n520), .A2(iPID_ptch_err_sat[8]), .Y(n444) );
+  INVX1_RVT U904 ( .A(n397), .Y(n77) );
+  XOR2X1_RVT U905 ( .A1(n519), .A2(iPID_ptch_err_sat[7]), .Y(n443) );
+  XOR2X1_RVT U906 ( .A1(iSegwayMath_mult_25_CARRYB_7__8_), .A2(
+        iSegwayMath_mult_25_SUMB_7__9_), .Y(n315) );
+  XOR2X1_RVT U907 ( .A1(iSegwayMath_mult_25_CARRYB_7__9_), .A2(
+        iSegwayMath_mult_25_SUMB_7__10_), .Y(n306) );
+  INVX1_RVT U908 ( .A(n303), .Y(n62) );
+  XNOR2X1_RVT U909 ( .A1(n298), .A2(n297), .Y(n304) );
+  INVX1_RVT U910 ( .A(iSegwayMath_mult_25_CARRYB_7__10_), .Y(n59) );
+  XNOR2X1_RVT U911 ( .A1(n285), .A2(n286), .Y(iSegwayMath_steer_offset[3]) );
+  INVX1_RVT U912 ( .A(n271), .Y(n103) );
+  XOR2X1_RVT U913 ( .A1(n272), .A2(n273), .Y(iSegwayMath_steer_offset[9]) );
+  INVX2_RVT U914 ( .A(n426), .Y(n3) );
+  INVX1_RVT U915 ( .A(n526), .Y(n525) );
+  NBUFFX2_RVT U916 ( .A(n524), .Y(n522) );
+  NBUFFX2_RVT U917 ( .A(n524), .Y(n521) );
+  NBUFFX2_RVT U918 ( .A(n524), .Y(n523) );
+  INVX0_RVT U919 ( .A(ptch[15]), .Y(n90) );
+  XOR2X1_RVT U920 ( .A1(n410), .A2(n484), .Y(n409) );
+  XNOR3X2_RVT U921 ( .A1(n520), .A2(n515), .A3(n516), .Y(n417) );
+  AOI22X1_RVT U922 ( .A1(iPID_N25), .A2(n519), .A3(
+        iPID_add_0_root_add_0_root_add_25_2_carry[14]), .A4(n420), .Y(n516) );
+  XNOR2X1_RVT U923 ( .A1(n381), .A2(n382), .Y(iSegwayMath_mult_25_SUMB_1__6_)
+         );
+  INVX0_RVT U924 ( .A(n374), .Y(n73) );
+  INVX1_RVT U925 ( .A(n398), .Y(n81) );
+  XOR2X1_RVT U926 ( .A1(n455), .A2(ptch_rt[14]), .Y(iPID_D_term_8_) );
+  XOR2X1_RVT U927 ( .A1(n456), .A2(ptch_rt[13]), .Y(iPID_D_term_7_) );
+  XOR2X1_RVT U928 ( .A1(n457), .A2(ptch_rt[12]), .Y(iPID_D_term_6_) );
+  XOR2X1_RVT U929 ( .A1(n458), .A2(ptch_rt[11]), .Y(iPID_D_term_5_) );
+  XOR2X1_RVT U930 ( .A1(n459), .A2(ptch_rt[10]), .Y(iPID_D_term_4_) );
+  XOR2X1_RVT U931 ( .A1(n461), .A2(ptch_rt[8]), .Y(iPID_D_term_2_) );
+  INVX0_RVT U932 ( .A(n434), .Y(n91) );
+  XNOR2X1_RVT U933 ( .A1(n385), .A2(n386), .Y(iSegwayMath_mult_25_SUMB_1__4_)
+         );
+  XNOR2X1_RVT U934 ( .A1(n387), .A2(n388), .Y(iSegwayMath_mult_25_SUMB_1__3_)
+         );
+  XNOR2X1_RVT U935 ( .A1(n389), .A2(n390), .Y(iSegwayMath_mult_25_SUMB_1__2_)
+         );
+  XNOR2X1_RVT U936 ( .A1(n307), .A2(iSegwayMath_mult_25_CARRYB_7__10_), .Y(
+        n298) );
+  XNOR2X1_RVT U937 ( .A1(n287), .A2(n288), .Y(iSegwayMath_steer_offset[2]) );
+  INVX1_RVT U938 ( .A(n360), .Y(n104) );
+  XOR2X1_RVT U939 ( .A1(n361), .A2(n360), .Y(iSegwayMath_steer_offset[1]) );
+  XNOR2X1_RVT U940 ( .A1(n283), .A2(n284), .Y(iSegwayMath_steer_offset[4]) );
+  XNOR2X1_RVT U941 ( .A1(n281), .A2(n282), .Y(iSegwayMath_steer_offset[5]) );
+  XNOR2X1_RVT U942 ( .A1(n279), .A2(n280), .Y(iSegwayMath_steer_offset[6]) );
+  XNOR2X1_RVT U943 ( .A1(n277), .A2(n278), .Y(iSegwayMath_steer_offset[7]) );
+  XNOR2X1_RVT U944 ( .A1(n274), .A2(n275), .Y(iSegwayMath_steer_offset[8]) );
+  XOR2X1_RVT U945 ( .A1(steer_pot[10]), .A2(n289), .Y(
+        iSegwayMath_steer_offset[10]) );
+  INVX1_RVT U946 ( .A(steer_pot[9]), .Y(n105) );
+  XOR2X1_RVT U947 ( .A1(ss_tmr[7]), .A2(iPID_add_54_S2_carry[26]), .Y(n431) );
+  NBUFFX2_RVT U948 ( .A(n430), .Y(n524) );
+  INVX1_RVT U949 ( .A(rider_off), .Y(n93) );
+  NBUFFX2_RVT U950 ( .A(rst_n), .Y(n528) );
+  NBUFFX2_RVT U951 ( .A(rst_n), .Y(n527) );
+  NBUFFX2_RVT U952 ( .A(rst_n), .Y(n529) );
+  NBUFFX2_RVT U953 ( .A(rst_n), .Y(n530) );
+  AND2X1_RVT U954 ( .A1(iSegwayMath_mult_25_SUMB_7__4_), .A2(
+        iSegwayMath_mult_25_CARRYB_7__3_), .Y(iSegwayMath_mult_25_CARRYB_8__3_) );
+  AND2X1_RVT U955 ( .A1(iSegwayMath_mult_25_CARRYB_8__1_), .A2(
+        iSegwayMath_mult_25_SUMB_8__2_), .Y(iSegwayMath_mult_25_A2_9_) );
+  XNOR2X1_RVT U956 ( .A1(n379), .A2(n380), .Y(iSegwayMath_mult_25_SUMB_1__7_)
+         );
+  INVX0_RVT U957 ( .A(n412), .Y(n83) );
+  OA21X2_RVT U958 ( .A1(n347), .A2(n58), .A3(n348), .Y(n341) );
+  INVX0_RVT U959 ( .A(n349), .Y(n58) );
+  NAND3X0_RVT U960 ( .A1(ss_tmr[1]), .A2(n363), .A3(n407), .Y(n376) );
+  OA21X1_RVT U961 ( .A1(iPID_mult_23_CARRYB_8__0_), .A2(iPID_ptch_err_sat[6]), 
+        .A3(n447), .Y(n435) );
+  INVX0_RVT U962 ( .A(n447), .Y(n87) );
+  XOR2X1_RVT U963 ( .A1(n511), .A2(n421), .Y(n413) );
+  XOR2X1_RVT U964 ( .A1(iPID_ptch_err_sat[0]), .A2(n480), .Y(iPID_P_term[3])
+         );
+  OR4X1_RVT U965 ( .A1(iPID_PID_sum[13]), .A2(iPID_PID_sum[11]), .A3(
+        iPID_PID_sum[12]), .A4(n416), .Y(n418) );
+  IBUFFX2_RVT U966 ( .A(n414), .Y(n82) );
+  XOR2X1_RVT U967 ( .A1(n40), .A2(n482), .Y(n256) );
+  XOR2X1_RVT U968 ( .A1(n41), .A2(n482), .Y(n255) );
+  XOR2X1_RVT U969 ( .A1(iSegwayMath_lft_torque[3]), .A2(n482), .Y(n258) );
+  XOR2X1_RVT U970 ( .A1(iSegwayMath_lft_torque[5]), .A2(n482), .Y(n250) );
+  INVX1_RVT U971 ( .A(n409), .Y(n79) );
+  INVX0_RVT U972 ( .A(n263), .Y(n39) );
+  OAI221X1_RVT U973 ( .A1(n199), .A2(n211), .A3(n48), .A4(n212), .A5(n194), 
+        .Y(n210) );
+  AO21X2_RVT U974 ( .A1(n424), .A2(ptch[9]), .A3(n88), .Y(n519) );
+  AND2X2_RVT U975 ( .A1(n426), .A2(n93), .Y(n425) );
+  NAND2X4_RVT U976 ( .A1(n502), .A2(n236), .Y(n199) );
+endmodule
+

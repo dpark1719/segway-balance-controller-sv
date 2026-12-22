@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#334155"/></marker></defs>
+<rect width="1100" height="720" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#172554" text-anchor="middle"><text x="550" y="42" font-size="28">HW4 Authentication FSM</text>
+<g fill="#eff6ff" stroke="#334155" stroke-width="2"><circle cx="220" cy="230" r="80"/><circle cx="810" cy="230" r="80"/><circle cx="525" cy="510" r="90"/></g>
+<g font-size="19"><text x="220" y="225">OFF</text><text x="220" y="252">pwr_up = 0</text><text x="810" y="225">AUTHORIZED</text><text x="810" y="252">pwr_up = 1</text><text x="525" y="505">STOP_PENDING</text><text x="525" y="532">pwr_up = 1</text></g>
+<g fill="none" stroke="#334155" stroke-width="2" marker-end="url(#a)"><path d="M75 230H138"/><path d="M300 210H729"/><path d="M730 255Q520 345 293 263"/><path d="M787 307L600 456"/><path d="M572 432L744 280"/><path d="M436 496L254 303"/><path d="M178 161C100 50 335 50 264 160"/><path d="M766 162C688 51 923 51 853 162"/><path d="M489 593C386 688 662 688 561 593"/></g>
+<g font-size="17"><text x="90" y="211">reset</text><text x="510" y="198">G</text><text x="515" y="302">S &amp; R</text><text x="735" y="407">S &amp; !R</text><text x="621" y="344">N</text><text x="315" y="408">!N &amp; R</text><text x="220" y="95">!G</text><text x="810" y="95">!S</text><text x="525" y="654">!N &amp; !R</text></g>
+<g font-size="16" text-anchor="start"><text x="45" y="682">G = ready &amp; data == 0x47; S = ready &amp; data == 0x53; N = ready &amp; data != 0x53; R = rider_off</text><text x="45" y="707">Reset from every state enters OFF. A new non-S reception cancels pending stop.</text></g></g></svg>

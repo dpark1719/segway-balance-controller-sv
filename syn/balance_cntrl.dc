@@ -1,0 +1,58 @@
+# ECE551 Exercise 17 -- 2026-10-28, Week 9
+# Run from this directory, after prepare_cae.sh and the CAE module setup.
+# SAED32 RVT typical process, 0.85 V, 25 C; units ns and pF.
+set STD_LIB saed32rvt_tt0p85v25c
+set_app_var target_library [list ${STD_LIB}.db]
+set_app_var link_library [concat "*" $target_library]
+
+define_design_lib WORK -path ./WORK
+analyze -format sverilog {PID.sv SegwayMath.sv balance_cntrl.sv}
+# Override the Ex16 simulation default; synthesize the actual hardware timer
+# and normal integral scaling. elaborate selects the resulting top design.
+elaborate balance_cntrl -parameters "fast_sim=0"
+link
+check_design
+
+# 125 MHz = 8 ns. The clock name is a handle; the source port is clk.
+create_clock -name clk -period 8.0 -waveform {0.0 4.0} [get_ports clk]
+set_dont_touch_network [get_ports clk]
+
+# rst_n gets the specified input delay, but not the NAND input driver.
+set delay_inputs [remove_from_collection [all_inputs] [get_ports clk]]
+set data_inputs [remove_from_collection [all_inputs] [get_ports {clk rst_n}]]
+set_input_delay -clock clk 0.3 $delay_inputs
+set_driving_cell -lib_cell NAND2X2_RVT -library $STD_LIB $data_inputs
+# Tutorial's strong reset driver: 0.0001 Mohm = 100 ohm.
+set_drive 0.0001 [get_ports rst_n]
+set_output_delay -clock clk 0.75 [all_outputs]
+# 50 fF = 0.050 pF (use Exercise 17's units, not the old tutorial example).
+set_load 0.050 [all_outputs]
+set_max_transition 0.15 [current_design]
+set_wire_load_model -name 16000 -library $STD_LIB
+
+# Top-down mapping, followed by explicit flattening and recompilation.
+uniquify
+compile -map_effort medium
+check_design
+ungroup -all -flatten
+compile -map_effort medium
+# Parameterized elaboration names the top balance_cntrl_fast_sim0.
+# Restore the assignment's module name before writing the final netlist.
+rename_design [current_design] balance_cntrl
+current_design balance_cntrl
+change_names -rules verilog -hierarchy
+
+# Required submission reports describe the FINAL flattened design.
+report_timing -delay min -path full -max_paths 10 > timing_min.rpt
+report_timing -delay max -path full -max_paths 10 > timing_max.rpt
+report_area > area.rpt
+write -format verilog -hierarchy -output balance_cntrl.vg
+
+# Extra diagnostics for review; not required submission files.
+check_design > check_design.rpt
+check_timing > check_timing.rpt
+report_constraint -all_violators > constraints.rpt
+report_design > design.rpt
+report_hierarchy > hierarchy.rpt
+write_sdc balance_cntrl.sdc
+puts "EX17 SCRIPT FINISHED -- inspect reports and the session log for errors/violations."

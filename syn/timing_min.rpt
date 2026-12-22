@@ -1,0 +1,345 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay min
+        -max_paths 10
+Design : balance_cntrl
+Version: Y-2026.03
+Date   : Wed Oct 28 10:25:33 2026
+****************************************
+
+Operating Conditions: tt0p85v25c   Library: saed32rvt_tt0p85v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: iPID_long_tmr_reg_0_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_0_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  iPID_long_tmr_reg_0_/QN (DFFARX1_RVT)                   0.09       0.09 f
+  U617/Y (AO22X1_RVT)                                     0.08       0.16 f
+  iPID_long_tmr_reg_0_/D (DFFARX1_RVT)                    0.01       0.17 f
+  data arrival time                                                  0.17
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_0_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.17
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.18
+
+
+  Startpoint: iPID_long_tmr_reg_3_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_3_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_3_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  iPID_long_tmr_reg_3_/Q (DFFARX1_RVT)                    0.15       0.15 f
+  U641/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_3_/D (DFFARX1_RVT)                    0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_3_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_2_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_2_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_2_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  iPID_long_tmr_reg_2_/Q (DFFARX1_RVT)                    0.15       0.15 f
+  U642/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_2_/D (DFFARX1_RVT)                    0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_2_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_18_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_18_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_18_/CLK (DFFARX1_RVT)                 0.00       0.00 r
+  iPID_long_tmr_reg_18_/Q (DFFARX1_RVT)                   0.15       0.15 f
+  U626/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_18_/D (DFFARX1_RVT)                   0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_18_/CLK (DFFARX1_RVT)                 0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_17_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_17_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_17_/CLK (DFFARX1_RVT)                 0.00       0.00 r
+  iPID_long_tmr_reg_17_/Q (DFFARX1_RVT)                   0.15       0.15 f
+  U627/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_17_/D (DFFARX1_RVT)                   0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_17_/CLK (DFFARX1_RVT)                 0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_16_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_16_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_16_/CLK (DFFARX1_RVT)                 0.00       0.00 r
+  iPID_long_tmr_reg_16_/Q (DFFARX1_RVT)                   0.15       0.15 f
+  U628/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_16_/D (DFFARX1_RVT)                   0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_16_/CLK (DFFARX1_RVT)                 0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_6_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_6_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_6_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  iPID_long_tmr_reg_6_/Q (DFFARX1_RVT)                    0.15       0.15 f
+  U638/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_6_/D (DFFARX1_RVT)                    0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_6_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_5_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_5_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_5_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  iPID_long_tmr_reg_5_/Q (DFFARX1_RVT)                    0.15       0.15 f
+  U639/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_5_/D (DFFARX1_RVT)                    0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_5_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_4_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_4_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  iPID_long_tmr_reg_4_/Q (DFFARX1_RVT)                    0.15       0.15 f
+  U640/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_4_/D (DFFARX1_RVT)                    0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_4_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+  Startpoint: iPID_long_tmr_reg_1_
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: iPID_long_tmr_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: min
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  balance_cntrl      16000                 saed32rvt_tt0p85v25c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_1_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  iPID_long_tmr_reg_1_/Q (DFFARX1_RVT)                    0.15       0.15 f
+  U643/Y (AO22X1_RVT)                                     0.06       0.21 f
+  iPID_long_tmr_reg_1_/D (DFFARX1_RVT)                    0.01       0.22 f
+  data arrival time                                                  0.22
+
+  clock clk (rise edge)                                   0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  iPID_long_tmr_reg_1_/CLK (DFFARX1_RVT)                  0.00       0.00 r
+  library hold time                                      -0.01      -0.01
+  data required time                                                -0.01
+  --------------------------------------------------------------------------
+  data required time                                                -0.01
+  data arrival time                                                 -0.22
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.23
+
+
+1
